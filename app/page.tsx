@@ -1,5 +1,6 @@
 import React from "react";
 import Workspace from "../components/Workspace";
+import { BakeryPreview, Examples } from "../components/Landing";
 function Lines() {
   return (
     <svg
@@ -48,50 +49,14 @@ export default function Page() {
             Build what they asked for, <em>not what you guessed</em>
           </p>
           <p className="intro">
-            Turn a client message into a brief and see what to ask before you
-            quote.
+            Turn a client message into a brief you can quote from.
           </p>
           <a className="tryDemo" href="#demo">
             Try the demo <span aria-hidden="true">↓</span>
           </a>
         </div>
-        <section id="features" aria-label="Features" className="features">
-          {[
-            [
-              "M4 4h16v12H9l-5 4z M8 8h8M8 12h5",
-              "Check the source",
-              "Trace each brief point back to the client’s exact words.",
-            ],
-            [
-              "M3 6h10m4 0h4M3 18h4m4 0h10M13 3v6h4V3zM7 15v6h4v-6z",
-              "Spot quote blockers",
-              "See which details affect your price or deadline.",
-            ],
-            [
-              "M3 12l5 5L20 5M3 6l3 3M12 18l9-9",
-              "Review replies",
-              "Compare changes and approve only the ones you want.",
-            ],
-          ].map(([path, name, detail]) => (
-            <div key={name}>
-              <svg
-                aria-hidden="true"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fill="none"
-              >
-                <path d={path} />
-              </svg>
-              <h2>{name}</h2>
-              <p>{detail}</p>
-            </div>
-          ))}
-        </section>
+        <BakeryPreview />
+        <Examples />
         <section id="demo" className="content" aria-labelledby="demo-heading">
           <div className="demoTitle">
             <h2 id="demo-heading">Demo</h2>
@@ -116,6 +81,12 @@ export default function Page() {
               your client.
             </li>
           </ol>
+        </section>
+        <section className="closing">
+          <h2>What would you ask next?</h2>
+          <a className="tryDemo" href="#demo">
+            Try the demo <span aria-hidden="true">↑</span>
+          </a>
         </section>
       </main>
     </div>

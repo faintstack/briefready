@@ -59,9 +59,10 @@ Later, only if asked: tap-to-answer question options, readiness meter, Hinglish.
 - Use the tagline "Build what they asked for, not what you guessed" with the second line in mint italics.
 - Charcoal background #0D1010, editor #1A201F, warm white #F6F5EE, mint accents and primary action #A2E6CF. Keep the fine flowing lines behind the editor subtle.
 - Use Source Serif 4 for the tagline and client message, IBM Plex Sans for controls and the brief.
-- Use one page in this order. The header links to Features, Demo and How it works. The hero shows the current tagline, one line explaining the product and a "Try the demo" button that scrolls to the demo.
-- Show three short features that work today. Follow them with the existing paste box, "Try a sample", character count and "Check this request". Keep the sample clearly labelled. Put compact results below the editor with clear spacing between Brief, Deliverables and Questions.
-- Finish with How it works in four steps — Paste, Check, Ask, Sign off.
+- Keep the header links to Features, Demo and How it works. Give the large two-line tagline room to breathe, with one short explanation and one "Try the demo" link styled as a button.
+- Follow the hero with a labelled bakery preview built from the saved sample. Pair the marked-up message with its brief and stack them on phones.
+- Give three working features generous spacing and a small example from the app for each. Then show the existing interactive demo with compact, clearly separated Brief, Deliverables and Questions.
+- Show How it works in four steps — Paste, Check, Ask, Sign off. Close with a short invitation and a second "Try the demo" button. Both buttons scroll to the same editor.
 - Show Confirmed #BFE8B0, Unclear #FFE08A and Missing #FFC2C7 in three columns on desktop and stack them on phones. Always show the words. Highlight only sourced quotes.
 - Keep keyboard focus visible. Avoid gradients, glow, glass, emoji, all-caps labels, card shadows and fade-ins.
 - Use plain button text such as "Copy questions" and "Save as PDF".
