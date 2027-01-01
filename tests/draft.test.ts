@@ -1,5 +1,6 @@
 ﻿import { expect, test } from "vitest";
 import {
+  checkedDraft,
   draftSchema,
   example,
   editPoint,
@@ -50,4 +51,19 @@ test("missing details never get a highlight or a confirmed deliverable", () => {
   const missing = { ...example[4], category: "features" };
   expect(outputs([missing]).deliverables[0].text).toBe("To be confirmed");
   expect(sampleParts(sample, sections([missing]))).toEqual([{ text: sample }]);
+});
+
+test("only the exact bakery sample uses saved points during an outage", () => {
+  const fallback = { points: [], vagueWords: [], unavailable: true };
+  const saved = checkedDraft(sample, fallback).result;
+  expect(saved?.sample).toBe(true);
+  expect(saved?.points).toEqual(example);
+  expect(saved?.vagueWords).toContain("modern");
+  expect(checkedDraft(sample + " Extra page", fallback).result).toEqual({
+    ...fallback,
+    sample: false,
+  });
+  expect(
+    checkedDraft(sample, { ...fallback, unavailable: false }).result?.sample,
+  ).toBe(false);
 });

@@ -1,7 +1,14 @@
 "use client";
 
 import Brief from "./Brief";
-import { draftSchema, example, sections, type Draft } from "../lib/draft";
+import {
+  checkedDraft,
+  savedSample,
+  draftSchema,
+  example,
+  sections,
+  type Draft,
+} from "../lib/draft";
 import React, { useEffect, useRef, useState } from "react";
 import { sample, sampleParts } from "../lib/sample";
 
@@ -53,18 +60,17 @@ export default function Workspace() {
       });
       const data = await response.json();
       if (!response.ok) {
+        if (response.status >= 500 && message === sample) {
+          save(savedSample(true));
+          return;
+        }
         setError(data.error);
         return;
       }
-      save(
-        draftSchema.parse({
-          message,
-          show: true,
-          result: { ...data, sample: false },
-        }),
-      );
+      save(checkedDraft(message, data));
     } catch {
-      setError("Could not reach BriefReady. Try again.");
+      if (message === sample) save(savedSample(true));
+      else setError("Could not reach BriefReady. Try again.");
     } finally {
       setBusy(false);
     }
@@ -89,16 +95,7 @@ export default function Workspace() {
                 change("");
                 input.current?.focus();
               } else {
-                save({
-                  message: sample,
-                  show: true,
-                  result: {
-                    sample: true,
-                    points: example,
-                    vagueWords: [],
-                    unavailable: false,
-                  },
-                });
+                save(savedSample());
               }
             }}
           >
@@ -152,7 +149,9 @@ export default function Workspace() {
             ? "Preparing your brief. This can take a minute or longer."
             : error ||
               (analysis?.unavailable
-                ? "AI is unavailable. Check the original message before using this brief."
+                ? analysis.sample
+                  ? "AI is unavailable. Showing the saved bakery sample."
+                  : "AI is unavailable. Check the original message before using this brief."
                 : "")}
         </p>
 
@@ -162,7 +161,7 @@ export default function Workspace() {
               <h2>
                 {analysis && !analysis.sample
                   ? "Project brief"
-                  : "Sample brief"}
+                  : "Saved sample brief"}
               </h2>
               {(!analysis || analysis.sample) && <span>Bakery website</span>}
             </div>

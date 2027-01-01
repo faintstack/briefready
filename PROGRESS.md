@@ -9,3 +9,4 @@
 - Design B replaced the original split layout. The home page now has a charcoal editor, mint accents and a three-column brief that stacks on phones. Removed the preview routes.
 - Chrome added an unexpected body attribute absent from server HTML. Suppressed hydration warnings on the body only. A fresh Chrome load showed no Next.js issue indicator and Try a sample worked.
 - Step 1D added point editing and removal, source highlights, explicit approval, a deliverables checklist and copy buttons for the brief, deliverables and questions. The current message and saved changes persist in sessionStorage in the same tab. Verified the sample edit, approval, removal, reload and copy flow in the browser. All 24 tests passed.
+- Step 2 labels the saved bakery brief and uses it when analysis is unavailable for the exact sample. Custom messages keep their own checklist fallback.

@@ -1,6 +1,7 @@
 ﻿import { z } from "zod";
 import { questions, type Point } from "./brief";
-import { groups } from "./sample";
+import { groups, sample } from "./sample";
+import { vagueWords } from "./source";
 import checklist from "../data/checklist.json";
 
 const point = z.object({
@@ -28,6 +29,32 @@ export const draftSchema = z.object({
     .nullable(),
 });
 export type Draft = z.infer<typeof draftSchema>;
+export function savedSample(unavailable = false): Draft {
+  return {
+    message: sample,
+    show: true,
+    result: {
+      sample: true,
+      points: example,
+      vagueWords: vagueWords(sample),
+      unavailable,
+    },
+  };
+}
+
+export function checkedDraft(
+  message: string,
+  data: { points: Item[]; vagueWords: string[]; unavailable: boolean },
+): Draft {
+  const checked = draftSchema.parse({
+    message,
+    show: true,
+    result: { ...data, sample: false },
+  });
+  return message === sample && checked.result?.unavailable
+    ? savedSample(true)
+    : checked;
+}
 export const example: Item[] = groups.flatMap((group) =>
   group.points.map((p) => {
     const category = p.category.toLowerCase();
