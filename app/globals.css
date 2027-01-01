@@ -540,3 +540,13 @@ mark {
   color: var(--soft);
   margin: 8px 0;
 }
+.Not.checked {
+  --color: #c1cac8;
+}
+.clientQuote {
+  white-space: pre-wrap;
+  color: #f6f5ee;
+  font-family: var(--serif), serif;
+  font-size: 18px;
+  margin-bottom: 6px;
+}

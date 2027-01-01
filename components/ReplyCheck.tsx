@@ -1,5 +1,5 @@
 ﻿import React, { useState } from "react";
-import { title, type Item } from "../lib/draft";
+import { title, wording, type Item } from "../lib/draft";
 import { applyReply, type Review, type Proposal } from "../lib/reply";
 import SourceDrawer from "./SourceDrawer";
 
@@ -51,7 +51,7 @@ export default function ReplyCheck({
               <strong>
                 {title(p.category)} · {title(p.status)}
               </strong>{" "}
-              {p.reading}
+              {wording(p)}
             </p>
           ))}
         </details>
@@ -106,11 +106,12 @@ export default function ReplyCheck({
                           {target !== null && (
                             <p>
                               <small>Current brief</small>
-                              {items[target].reading}
+                              {wording(items[target])}
                             </p>
                           )}
                           <p>
                             <small>Reply · {title(point.status)}</small>
+                            {point.quote ? "Interpretation: " : ""}
                             {point.reading}
                           </p>
                         </div>

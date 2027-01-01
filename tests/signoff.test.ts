@@ -9,8 +9,8 @@ test("sign-off uses source wording and keeps freelancer approvals out of scope",
     { ...example[2], approved: true },
     example[4],
   ]);
-  expect(result.scope).toEqual(["three pages: Home, Menu and Contact"]);
-  expect(result.pending).toEqual(["Design", "Budget"]);
+  expect(result.scope).toEqual([]);
+  expect(result.pending).toEqual(["Pages", "Design", "Budget"]);
   expect(result.criteria).toEqual([]);
 });
 test("acceptance criteria require a confirmed source match", () => {

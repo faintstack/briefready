@@ -10,13 +10,30 @@ export function findQuote(message: string, quote: string | null) {
   const pattern = literal(quote.trim())
     .replace(/['‘’]/g, "['‘’]")
     .replace(/["“”]/g, '["“”]');
-  const match = new RegExp(pattern, "iu").exec(message);
+  const word = String.raw`[\p{L}\p{M}\p{N}_]`;
+  const match = new RegExp(
+    "(?<!" + word + ")" + pattern + "(?!" + word + ")",
+    "iu",
+  ).exec(message);
   if (!match) return null;
   return {
     start: match.index,
     end: match.index + match[0].length,
     quote: match[0],
   };
+}
+
+export function negated(
+  message: string,
+  match: { start: number; end: number },
+) {
+  // Check both sides because a short quote can omit the negation.
+  const boundary = /[!?。！？]|\.(?!\d)|\n\s*\n/u;
+  const before = message.slice(0, match.start).split(boundary).at(-1) ?? "";
+  const after = message.slice(match.end).split(boundary)[0];
+  return /\b(?:no|not|without|never|cannot|[a-z]+n['’]t)\b/iu.test(
+    before + message.slice(match.start, match.end) + after,
+  );
 }
 
 // Consume longer phrases together so "soon" isn't counted twice.

@@ -1,5 +1,5 @@
 import checklist from "../data/checklist.json";
-import { findQuote, vagueWords } from "./source";
+import { findQuote, negated, vagueWords } from "./source";
 
 export type Blocker = "price" | "deadline" | "can_wait";
 export type Candidate = {
@@ -10,7 +10,7 @@ export type Candidate = {
   contradicts: boolean;
 };
 export type Point = Pick<Candidate, "category" | "quote" | "reading"> & {
-  status: "confirmed" | "unclear" | "missing";
+  status: "confirmed" | "unclear" | "missing" | "not checked";
   flag: "none" | "check_original";
   blocker: Blocker | null;
   why: string;
@@ -48,7 +48,10 @@ export async function checkSource(
       flag: "check_original",
     };
   const unclear =
-    point.vague || point.contradicts || vagueWords(match.quote).length > 0;
+    point.vague ||
+    point.contradicts ||
+    negated(message, match) ||
+    vagueWords(match.quote).length > 0;
   return {
     ...base,
     quote: match.quote,
@@ -58,7 +61,10 @@ export async function checkSource(
   };
 }
 
-export function findGaps(points: readonly Point[]): Point[] {
+export function findGaps(
+  points: readonly Point[],
+  unavailable = false,
+): Point[] {
   // An unclear point already asks for clarification. Don't duplicate it as missing.
   const present = new Set(points.map((point) => point.category));
   return checklist
@@ -66,8 +72,8 @@ export function findGaps(points: readonly Point[]): Point[] {
     .map(({ category }) => ({
       ...defaults(category),
       quote: null,
-      reading: "To be confirmed",
-      status: "missing",
+      reading: unavailable ? "Not checked" : "To be confirmed",
+      status: unavailable ? "not checked" : "missing",
       flag: "none",
     }));
 }

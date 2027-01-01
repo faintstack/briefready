@@ -28,7 +28,9 @@ export function compare(
   checked.forEach((point, i) => {
     const { target, relation, contradicts } = links[i];
     const missing = items.findIndex(
-      (p) => p.category === point.category && p.status === "missing",
+      (p) =>
+        p.category === point.category &&
+        (p.status === "missing" || p.status === "not checked"),
     );
     // A new requirement can share a category with an existing deliverable.
     const index =
@@ -41,6 +43,7 @@ export function compare(
     if (
       old &&
       old.status !== "missing" &&
+      old.status !== "not checked" &&
       relation === "unchanged" &&
       point.quote &&
       !contradicts
@@ -49,7 +52,7 @@ export function compare(
     const kind =
       contradicts || relation === "conflicting"
         ? "conflicting"
-        : !old || old.status === "missing"
+        : !old || old.status === "missing" || old.status === "not checked"
           ? "new"
           : "changed";
     proposals.push({

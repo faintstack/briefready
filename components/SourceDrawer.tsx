@@ -45,15 +45,21 @@ export default function SourceDrawer({
       <div aria-live="polite">
         {demo && <p>Demo quote: “{quote}”</p>}
         <strong className={match ? "found" : "absent"}>
-          {match ? "Quote found" : "Not found"}
+          {match
+            ? "Quote found"
+            : !demo && item.status === "not checked"
+              ? "Not checked"
+              : "Not found"}
         </strong>
         {!match && (
           <p>
             {demo
               ? "This made-up quote is absent from the message. Your brief is unchanged."
-              : item.status === "missing"
-                ? "The client did not provide a quote for this detail."
-                : "TBC: check original"}
+              : item.status === "not checked"
+                ? "AI was unavailable for this checklist item."
+                : item.status === "missing"
+                  ? "The client did not provide a quote for this detail."
+                  : "TBC: check original"}
           </p>
         )}
       </div>
@@ -70,11 +76,13 @@ export default function SourceDrawer({
         )}
       </blockquote>
       <h3>
-        {saved && !item.replySource
-          ? "Saved sample reading"
-          : item.status === "missing"
-            ? "Checklist gap"
-            : "AI reading"}
+        {item.status === "not checked"
+          ? "Checklist"
+          : saved && !item.replySource
+            ? "Saved sample interpretation"
+            : item.status === "missing"
+              ? "Checklist gap"
+              : "AI interpretation"}
       </h3>
       <p>{original ?? "Original reading unavailable for this older draft."}</p>
       {item.edited && (

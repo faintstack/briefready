@@ -15,3 +15,4 @@
 - Feature 5 adds /signoff for the active tab, verified client quotes, pending categories, acceptance criteria and a print stylesheet for Save as PDF. Checked the bakery sign-off in the browser. All 31 tests passed.
 - Feature 6 adds Email and WhatsApp previews. Unchecking questions changes the copied message without altering blockers. Tone and exclusions stay in the tab draft.
 - Feature 7 adds POST /api/reply and Reply Check. It compares the active brief with the reply, verifies quotes against the reply, and applies only selected proposals after approval. The original brief stays in the tab draft. A live made-up reply returned a changed page count, new budget and new feature.
+- Updated evidence handling across the brief, clipboard, deliverables and sign-off. Negated statements stay unclear, partial words fail matching, edits need approval and unavailable checklist results show Not checked. Added regression tests and refreshed the README screenshot.

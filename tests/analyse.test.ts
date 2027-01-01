@@ -50,7 +50,12 @@ test("invalid output and outages preserve local questions and vague words", asyn
     expect(result.unavailable).toBe(true);
     expect(result.vagueWords).toEqual(["modern"]);
     expect(result.questions).toHaveLength(5);
-    expect(result.points.every((p) => p.status === "missing")).toBe(true);
+    expect(result.points).toHaveLength(7);
+    expect(
+      result.points.every(
+        (p) => p.status === "not checked" && p.reading === "Not checked",
+      ),
+    ).toBe(true);
   }
 });
 function post(message: string, ip = "a") {

@@ -5,7 +5,7 @@ import { extract } from "./gemini";
 export async function analyse(message: string) {
   const candidates = await extract(message).catch(() => null);
   const { checked, unavailable } = await verify(message, candidates);
-  const points = [...checked, ...findGaps(checked)];
+  const points = [...checked, ...findGaps(checked, unavailable)];
   return {
     points,
     questions: questions(points),

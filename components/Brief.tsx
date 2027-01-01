@@ -4,7 +4,15 @@ import type { Tone } from "../lib/compose";
 import SourceDrawer from "./SourceDrawer";
 import { readiness, unresolved } from "../lib/brief";
 import React, { useState } from "react";
-import { editPoint, outputs, sections, title, type Item } from "../lib/draft";
+import {
+  editPoint,
+  outputs,
+  sections,
+  title,
+  toggleApproval,
+  wording,
+  type Item,
+} from "../lib/draft";
 
 export default function Brief({
   preferences,
@@ -82,7 +90,15 @@ export default function Brief({
                   </form>
                 ) : (
                   <>
-                    <div>{p.reading}</div>
+                    {p.quote && <div className="clientQuote">{p.quote}</div>}
+                    {p.edited && <div>Your edit: {p.reading}</div>}
+                    {p.quote && (p.edited ? p.originalReading : p.reading) && (
+                      <small>
+                        Interpretation:{" "}
+                        {p.edited ? p.originalReading : p.reading}
+                      </small>
+                    )}
+                    {!p.quote && !p.edited && <div>{p.reading}</div>}
                     {p.replySource && <small>From client reply</small>}
                     {unresolved(p) && (
                       <div className="blocker">
@@ -116,7 +132,6 @@ export default function Brief({
                     >
                       Source check
                     </button>
-                    {p.edited && <small>Edited by you</small>}
                     {p.flag === "check_original" && p.edited && (
                       <small>Check original</small>
                     )}
@@ -127,7 +142,12 @@ export default function Brief({
                           onClick={() => {
                             setEditing(p);
                             setValue(
-                              p.reading === "To be confirmed" ? "" : p.reading,
+                              p.edited
+                                ? p.reading
+                                : p.status === "not checked" ||
+                                    p.reading === "To be confirmed"
+                                  ? ""
+                                  : wording(p),
                             );
                           }}
                         >
@@ -136,7 +156,7 @@ export default function Brief({
                         <button disabled={!!editing} onClick={() => replace(p)}>
                           Remove
                         </button>
-                        {p.status !== "confirmed" &&
+                        {(p.status !== "confirmed" || p.edited) &&
                           (p.edited || p.quote) &&
                           p.reading !== "To be confirmed" &&
                           !p.reading.endsWith("?") && (
@@ -145,9 +165,7 @@ export default function Brief({
                                 type="checkbox"
                                 disabled={!!editing}
                                 checked={p.approved}
-                                onChange={() =>
-                                  replace(p, { ...p, approved: !p.approved })
-                                }
+                                onChange={() => replace(p, toggleApproval(p))}
                               />{" "}
                               Approved by you
                             </label>
