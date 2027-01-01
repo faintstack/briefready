@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . && prettier --check .",
+    "eval": "tsc -p scripts/tsconfig.json && node --env-file=.env.local out/eval/scripts/run.js",
     "test": "vitest run"
   },
   "dependencies": {

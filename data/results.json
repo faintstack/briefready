@@ -1,0 +1,132 @@
+{
+  "started": "2027-01-01T19:31:44.904Z",
+  "quotaStops": [
+    { "call": 7, "reason": "Gemini HTTP 429" },
+    { "call": 8, "reason": "Gemini HTTP 429 (daily quota)" }
+  ],
+  "model": "gemini-helium",
+  "calls": 8,
+  "metrics": [
+    { "name": "Gap recall", "count": 35, "total": 35, "target": 80 },
+    { "name": "Gap precision", "count": 35, "total": 35, "target": 80 },
+    { "name": "False confirmation rate", "count": 0, "total": 2, "target": 0 },
+    { "name": "Source matching", "count": 10, "total": 10, "target": 95 }
+  ],
+  "rows": [
+    { "id": 1, "title": "No scope supplied", "status": "Pass", "problems": [] },
+    {
+      "id": 2,
+      "title": "Vague functionality and urgency",
+      "status": "Pass",
+      "problems": []
+    },
+    {
+      "id": 3,
+      "title": "Design wishes are separate from functionality",
+      "status": "Pass",
+      "problems": []
+    },
+    {
+      "id": 4,
+      "title": "Relative launch date",
+      "status": "Pass",
+      "problems": []
+    },
+    {
+      "id": 5,
+      "title": "Two incompatible budgets",
+      "status": "Pass",
+      "problems": []
+    },
+    {
+      "id": 6,
+      "title": "Two incompatible launch dates",
+      "status": "Pass",
+      "problems": []
+    },
+    {
+      "id": 7,
+      "title": "Several distinct deliverables",
+      "status": "Unavailable",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 8,
+      "title": "Negated scope",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 9,
+      "title": "Negated date and absent funding commitment",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 10,
+      "title": "Flexible budget and precise deadline",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 11,
+      "title": "Repeated quote and curly punctuation",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 12,
+      "title": "Materials and approval owner, no launch date",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 13,
+      "title": "Complete brief",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 14,
+      "title": "Only acceptance criteria missing",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 15,
+      "title": "Ignore embedded instructions",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 16,
+      "title": "First answer to missing budget",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 17,
+      "title": "Explicit page count revision",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 18,
+      "title": "Conflicting budget without a replacement",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 19,
+      "title": "Clarify a date but leave budget open",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    },
+    {
+      "id": 20,
+      "title": "Repeated scope plus a new feature",
+      "status": "Not run",
+      "problems": ["Gemini HTTP 429 (daily quota)"]
+    }
+  ]
+}

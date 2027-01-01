@@ -1,0 +1,90 @@
+.page {
+  max-width: 1080px;
+  margin: auto;
+  padding: 44px 5% 80px;
+  color: #183829;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.page a,
+.page summary {
+  color: #006743;
+  font-weight: 600;
+  cursor: pointer;
+}
+.page a {
+  text-decoration: underline;
+}
+.page h1,
+.page h2 {
+  font-family: var(--serif), serif;
+  line-height: 1.12;
+  margin: 42px 0 14px;
+  letter-spacing: -0.035em;
+}
+.page h1 {
+  font-size: clamp(38px, 6vw, 64px);
+}
+.page h2 {
+  font-size: clamp(24px, 4vw, 32px);
+}
+.page p,
+.cases ul {
+  color: #46584a;
+  margin-top: 12px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  margin: 28px 0;
+}
+.metrics li {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #c8dace;
+  border-radius: 12px;
+}
+.metrics strong {
+  font-size: 32px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.metrics span {
+  font-size: 14px;
+}
+.page b {
+  width: fit-content;
+  white-space: nowrap;
+  background: #fff0bd;
+  color: #81500b;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.page [data-status="Pass"] {
+  background: #dcf9e7;
+  color: #245c34;
+}
+.page [data-status="Fail"] {
+  background: #ffe4eb;
+  color: #942f42;
+}
+.cases > li {
+  border-top: 1px solid #d8d9cc;
+  padding: 16px 0;
+}
+.cases div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-weight: 500;
+}
+.cases ul {
+  padding-left: 22px;
+  list-style: disc;
+}

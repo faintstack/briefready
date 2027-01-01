@@ -31,6 +31,14 @@ Demo: use made-up requests only. Live analysis sends the request to Gemini. Repl
 
 Each message or reply is limited to 4,000 characters. Both routes share a best-effort in-memory limit of five requests per minute per IP within a server instance. Quote matching verifies wording. The model can still misread intent, and the sentence-level negation rule can flag an entire sentence for review.
 
-Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`. The local suite passed 53 tests across 10 files. The tests use mocked Gemini responses and do not measure live model accuracy.
+Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`. Local tests do not call Gemini.
+
+## Live evaluation
+
+Open [the local scorecard](http://localhost:3000/eval) for the saved run in `data/results.json`. The page makes no API calls. The initial run passed 6 of 20 cases before a daily quota stop. Case 7 was unavailable and 13 cases were unrun. No reply cases were scored.
+
+`npm run eval` starts a new live run using the configured model and reviewed cases in `data/tests.json`. Allow for 25 initial calls plus any quote repairs. The runner spaces calls by at least 12.5 seconds. A quota stop writes a partial scorecard and exits with a nonzero code. After quota resets, use `npm run eval -- --resume` on the same machine with unchanged cases and model. This reuses the ignored checkpoint in `out/run.json`.
+
+Only complete cases count. Gap recall and precision use the initial checklist. A point must match category, status and the full reviewed phrase within its source quote. Reply checks also compare proposal kinds and unanswered categories. False confirmations are unsupported confirmations divided by all confirmations. Source matching counts verified quotes after repairs across extracted points and reply proposals, excluding missing placeholders.
 
 AI tools helped build BriefReady.

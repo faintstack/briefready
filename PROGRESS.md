@@ -21,3 +21,4 @@
 - Switched to ivory and forest green. The preview pairs highlighted client quotes with numbered brief entries. Checked the responsive layout at 320, 390, 1000 and 1360 pixels.
 - Brightened the workspace and added original envelope and highlighter illustrations. Checked six viewport widths and corrected the envelope placement on phones.
 - Clarified the preview status bands and interactive brief layout. Checked tracked files and outgoing changes for credential patterns and the local key. No matches found. The local environment file remains ignored.
+- Feature 8 adds npm run eval and /eval. Live Gemini Helium run started 2027-01-01 UTC. Cases 1-6 passed. Case 7 hit HTTP 429 twice, confirming the daily quota stop. Cases 8-20 were not run. Partial gap recall and precision were both 35/35, false confirmations 0/2 and source matches 10/10. No reply cases scored. Resume from the ignored checkpoint after the quota reset.
