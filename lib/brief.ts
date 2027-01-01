@@ -74,16 +74,25 @@ export function findGaps(points: readonly Point[]): Point[] {
 
 const priority = { price: 0, deadline: 1, can_wait: 2 };
 
+export function unresolved(point: Point) {
+  return !point.approved && point.status !== "confirmed";
+}
+
+export function readiness(points: readonly Point[]) {
+  const pending = points.filter(unresolved);
+  const price = pending.filter((p) => p.blocker === "price").length;
+  const deadline = pending.filter((p) => p.blocker === "deadline").length;
+  return { price, deadline, ready: price === 0 && deadline === 0 };
+}
+
 export function questions(points: readonly Point[]) {
   const result = new Set<string>();
-  const unresolved = points.filter(
-    (p) => !p.approved && p.status !== "confirmed",
-  );
-  unresolved.sort(
+  const pending = points.filter(unresolved);
+  pending.sort(
     (a, b) =>
       priority[a.blocker ?? "can_wait"] - priority[b.blocker ?? "can_wait"],
   );
-  for (const point of unresolved) {
+  for (const point of pending) {
     const item = checklist.find((entry) => entry.category === point.category);
     result.add(
       item?.question ?? "Could you clarify the " + point.category + "?",

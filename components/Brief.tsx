@@ -1,4 +1,5 @@
 import SourceDrawer from "./SourceDrawer";
+import { readiness, unresolved } from "../lib/brief";
 import React, { useState } from "react";
 import { editPoint, outputs, sections, title, type Item } from "../lib/draft";
 
@@ -42,12 +43,25 @@ export default function Brief({
   const [editing, setEditing] = useState<Item | null>(null);
   const [value, setValue] = useState("");
   const { brief, deliverables, questions } = outputs(items);
+  const { ready, price, deadline } = readiness(items);
   function replace(item: Item, next?: Item) {
     update?.(items.flatMap((p) => (p !== item ? [p] : next ? [next] : [])));
     setEditing(null);
   }
   return (
     <div className="brief">
+      {items.length > 0 && (
+        <div className="readiness" aria-live="polite" aria-atomic="true">
+          <strong className={ready ? "Confirmed" : "Unclear"}>
+            {ready ? "Ready to quote" : "Not ready to quote"}
+          </strong>
+          <span>
+            {ready
+              ? "No unresolved price or deadline blockers."
+              : `Price blockers: ${price} · Deadline blockers: ${deadline}`}
+          </span>
+        </div>
+      )}
       {source && (
         <SourceDrawer
           message={message}
@@ -87,6 +101,32 @@ export default function Brief({
                 ) : (
                   <>
                     <div>{p.reading}</div>
+                    {unresolved(p) && (
+                      <div className="blocker">
+                        <select
+                          aria-label={"Blocker for " + p.category}
+                          disabled={!update || !!editing}
+                          value={p.blocker ?? "can_wait"}
+                          onChange={(e) => {
+                            const blocker = e.target.value;
+                            if (
+                              blocker === "price" ||
+                              blocker === "deadline" ||
+                              blocker === "can_wait"
+                            )
+                              replace(p, { ...p, blocker });
+                          }}
+                        >
+                          <option value="price">Blocks price</option>
+                          <option value="deadline">Blocks deadline</option>
+                          <option value="can_wait">Can wait</option>
+                        </select>
+                        <small>
+                          {p.why ||
+                            "Visual direction affects design time and revisions."}
+                        </small>
+                      </div>
+                    )}
                     <button
                       aria-label={"Source check for " + p.category}
                       onClick={() => setSource(p)}

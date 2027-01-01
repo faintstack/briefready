@@ -415,3 +415,37 @@ mark {
   border: 1px solid var(--mint);
   border-radius: 8px;
 }
+.readiness {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  background: #1a201f;
+  border-left: 3px solid var(--mint);
+}
+.readiness strong {
+  color: var(--color);
+  font-size: 18px;
+}
+.readiness span {
+  color: var(--soft);
+  font-size: 15px;
+}
+.blocker select {
+  display: block;
+  min-height: 44px;
+  background: #1a201f;
+  color: #f6f5ee;
+  border: 1px solid #647b75;
+  border-radius: 8px;
+  padding: 0 10px;
+  margin: 12px 0 6px;
+  cursor: pointer;
+}
+.blocker select:disabled {
+  opacity: 1;
+  cursor: default;
+}
