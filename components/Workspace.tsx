@@ -1,10 +1,12 @@
 "use client";
+import Link from "next/link";
 
 import Brief from "./Brief";
 import {
   checkedDraft,
   savedSample,
   draftSchema,
+  draftKey as key,
   example,
   sections,
   type Draft,
@@ -12,7 +14,6 @@ import {
 import React, { useEffect, useRef, useState } from "react";
 import { sample, sampleParts } from "../lib/sample";
 
-const key = "briefready.draft.v1";
 export default function Workspace() {
   const [draft, setDraft] = useState<Draft>({
     message: "",
@@ -169,6 +170,11 @@ export default function Workspace() {
               <p className="vague">
                 Vague wording: {analysis.vagueWords.join(", ")}
               </p>
+            )}
+            {analysis && analysis.points.length > 0 && !storageError && (
+              <Link className="signoffLink" href="/signoff">
+                View client sign-off
+              </Link>
             )}
             <Brief
               message={message || sample}

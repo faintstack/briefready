@@ -4,6 +4,7 @@ import { groups, sample } from "./sample";
 import { vagueWords } from "./source";
 import checklist from "../data/checklist.json";
 
+export const draftKey = "briefready.draft.v1";
 const point = z.object({
   category: z.string(),
   quote: z.string().nullable(),

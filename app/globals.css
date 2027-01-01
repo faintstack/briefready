@@ -449,3 +449,10 @@ mark {
   opacity: 1;
   cursor: default;
 }
+.signoffLink {
+  display: inline-block;
+  color: var(--mint);
+  margin: 0 0 18px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
