@@ -2,7 +2,9 @@
 
 BriefReady helps freelancers check a website request before quoting. Paste a client message or choose **Try a sample** to explore the saved bakery brief without an API key.
 
-![BriefReady showing client quotes, interpretations and quote blockers](docs/workspace.png)
+[Live demo](https://briefready-gamma-ten.vercel.app/) · Use made-up requests only. The deployed version may lag local changes.
+
+![Earlier BriefReady review showing quotes and blockers](docs/workspace.png)
 
 ## How it works
 
@@ -15,7 +17,8 @@ Client reply -> compare with brief -> review changes -> editable brief
 - **Confirmed** points and deliverables use the client's exact words. Interpretations and your edits have separate labels. Editing a confirmed point moves it to **Unclear** until you approve it.
 - **Source check** highlights the first whole-word match, allowing differences in case, spacing and curly quotes. Unsupported quotes get one retry. Vague, contradictory or negated statements stay unclear.
 - The checklist flags missing details. If analysis fails, unchecked items say **Not checked**. Local vague-word detection and checklist questions still work. Only the exact bakery sample can use the saved example during an outage.
-- Change blocker tags to see whether any unresolved price or deadline issues remain. Copy the brief, deliverables or up to five selected questions in Email or WhatsApp tone.
+- Follow a highlight to its brief entry. Removing the last answer for a checklist category restores the unanswered decision. Change blocker tags to see what still affects price or timing.
+- Edit and copy up to five prioritised questions in Email or WhatsApp tone. Suggested questions use verified wording where available. Your edits stay in the current tab.
 - **Reply check** compares the reply with the current brief. Review new, changed, conflicting and unanswered points. Only selected changes apply after approval. The original brief stays in the tab.
 - **View client sign-off** opens `/signoff` in the same tab. Scope and acceptance criteria use verified client quotes. **Save as PDF** opens the browser print dialog.
 

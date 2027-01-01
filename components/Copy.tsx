@@ -20,6 +20,16 @@ export default function Copy({ label, text }: { label: string; text: string }) {
         {label}
       </button>{" "}
       <small aria-live="polite">{status}</small>
+      {status.startsWith("Clipboard") && (
+        <textarea
+          className="manualCopy"
+          aria-label={label + " manually"}
+          readOnly
+          rows={5}
+          value={text}
+          onFocus={(e) => e.target.select()}
+        />
+      )}
     </div>
   );
 }

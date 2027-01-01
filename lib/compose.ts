@@ -1,6 +1,13 @@
 ﻿export type Tone = "Email" | "WhatsApp";
-export function compose(questions: string[], tone: Tone, excluded: string[]) {
-  const selected = questions.filter((q) => !excluded.includes(q));
+export function compose(
+  questions: string[],
+  tone: Tone,
+  excluded: string[],
+  edits: Record<string, string> = {},
+) {
+  const selected = questions
+    .filter((q) => !excluded.includes(q))
+    .map((q) => edits[q]?.trim() || q);
   if (!selected.length) return "";
   if (tone === "WhatsApp") {
     const intro =

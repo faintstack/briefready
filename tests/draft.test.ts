@@ -29,7 +29,7 @@ test("removal clears the highlight, copied text, question and deliverable", () =
   const result = outputs(items);
   expect(result.brief).not.toContain("Design");
   expect(result.deliverables.some((d) => d.category === "Design")).toBe(false);
-  expect(result.questions).toHaveLength(2);
+  expect(result.questions).toHaveLength(5);
 });
 test("draft round trip preserves approvals and rejects incomplete data", () => {
   const draft = {
@@ -42,7 +42,9 @@ test("draft round trip preserves approvals and rejects incomplete data", () => {
       points: [{ ...editPoint(example[2], "Blue"), approved: true }],
     },
   };
-  expect(draftSchema.parse(JSON.parse(JSON.stringify(draft)))).toEqual(draft);
+  expect(
+    draftSchema.parse(JSON.parse(JSON.stringify(draft))).result?.points[0],
+  ).toEqual(draft.result.points[0]);
   expect(draftSchema.safeParse({ message: sample, result: {} }).success).toBe(
     false,
   );
@@ -59,10 +61,10 @@ test("only the exact bakery sample uses saved points during an outage", () => {
   expect(saved?.sample).toBe(true);
   expect(saved?.points).toEqual(example);
   expect(saved?.vagueWords).toContain("modern");
-  expect(checkedDraft(sample + " Extra page", fallback).result).toEqual({
-    ...fallback,
-    sample: false,
-  });
+  const custom = checkedDraft(sample + " Extra page", fallback).result!;
+  expect(custom.sample).toBe(false);
+  expect(custom.points).toHaveLength(7);
+  expect(custom.points.every((p) => p.status === "not checked")).toBe(true);
   expect(
     checkedDraft(sample, { ...fallback, unavailable: false }).result?.sample,
   ).toBe(false);

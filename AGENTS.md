@@ -61,7 +61,7 @@ Later, only if asked: tap-to-answer question options, readiness meter, Hinglish.
 - Use Source Serif 4 for the tagline and client message, IBM Plex Sans for controls and the brief.
 - Keep the header links to Features, Demo and How it works. Give the large two-line tagline room to breathe, with one short explanation and one "Try the demo" link styled as a button.
 - Show the product through the saved sample. Match highlighted phrases to brief entries with numbered references and leave missing details unnumbered. Stack the two panes on phones.
-- Give three working features generous spacing and a small example from the app for each. Then show the existing interactive demo with compact, clearly separated Brief, Deliverables and Questions.
+- Place the interactive demo directly below the hero. Link highlights to brief entries. Keep Brief, Deliverables, Questions and Reply check within reach on phones. Hide the static preview during review. Follow the workspace with three spaced feature examples.
 - Show How it works in four steps — Paste, Check, Ask, Sign off. Close with a short invitation and a second "Try the demo" button. Both buttons scroll to the same editor.
   - Use Confirmed #99F2BB, Unclear #FFDC63 and Missing #FFB5C7. Stack tinted status bands in the preview. In the interactive brief, use three columns on desktop and stack them on phones. Always show the words. Highlight only sourced quotes.
 - Keep keyboard focus visible. Avoid gradients, glow, glass, emoji, all-caps labels, card shadows and fade-ins.

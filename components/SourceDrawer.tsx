@@ -91,9 +91,13 @@ export default function SourceDrawer({
           <p>{item.reading}</p>
         </>
       )}
-      <button className="demoQuote" onClick={() => setDemo(!demo)}>
-        {demo ? "Return to original check" : "Demo: test a made-up quote"}
-      </button>
+      <details>
+        <summary>How verification works</summary>
+        <p>A quote must appear in the source before it can be confirmed.</p>
+        <button className="demoQuote" onClick={() => setDemo(!demo)}>
+          {demo ? "Return to original check" : "Demo: test a made-up quote"}
+        </button>
+      </details>
     </dialog>
   );
 }

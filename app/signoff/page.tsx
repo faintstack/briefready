@@ -1,7 +1,7 @@
 ﻿"use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { draftKey, draftSchema, type Draft } from "../../lib/draft";
+import { restoreDraft, type Draft } from "../../lib/draft";
 import { signoff } from "../../lib/signoff";
 import s from "./page.module.css";
 
@@ -28,8 +28,7 @@ export default function Signoff() {
   useEffect(() => {
     function restore() {
       try {
-        const raw = sessionStorage.getItem(draftKey);
-        setDraft(raw ? draftSchema.parse(JSON.parse(raw)) : null);
+        setDraft(restoreDraft());
       } catch {
         setDraft(null);
       }
@@ -63,6 +62,13 @@ export default function Signoff() {
             <h2>Agreed scope</h2>
             <List lines={report.scope} />
             <h2>To be confirmed</h2>
+            {draft?.result?.points.some(
+              (p) => p.approved && p.status !== "confirmed",
+            ) && (
+              <p>
+                Items approved for the estimate still need client confirmation.
+              </p>
+            )}
             <List
               lines={report.pending}
               empty="No outstanding items in this brief."

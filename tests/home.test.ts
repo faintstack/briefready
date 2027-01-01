@@ -21,5 +21,5 @@ test("the sample has a bounded paste box and all three brief labels", () => {
   const html = renderToStaticMarkup(createElement(Home));
   expect(html).toMatch(/<textarea[^>]*maxLength="4000"/i);
   for (const status of ["Confirmed", "Unclear", "Missing"])
-    expect(html).toContain(">" + status + "</span>");
+    expect(html).toContain(">" + status + "</h3>");
 });

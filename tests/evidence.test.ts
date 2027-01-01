@@ -18,6 +18,8 @@ function render(items: Item[]) {
   return renderToStaticMarkup(
     createElement(Brief, {
       items,
+      tab: "Brief",
+      setTab: () => {},
       saved: false,
       message: "",
       update: () => {},
@@ -122,7 +124,7 @@ test("older drafts cannot restore stale confirmations", () => {
       ],
     },
   });
-  expect(restored.result?.points.map((p) => p.status)).toEqual([
+  expect(restored.result?.points.slice(0, 2).map((p) => p.status)).toEqual([
     "unclear",
     "unclear",
   ]);

@@ -1,30 +1,25 @@
 import { z } from "zod";
-import { questions, type Point } from "./brief";
+import { findGaps, questions } from "./brief";
 import { groups, sample } from "./sample";
 import { findQuote, negated, vagueWords } from "./source";
 import checklist from "../data/checklist.json";
 
 export const draftKey = "briefready.draft.v1";
 export const pointSchema = z.object({
-  category: z.string(),
-  quote: z.string().nullable(),
-  reading: z.string(),
+  category: z.string().max(80),
+  quote: z.string().max(4000).nullable(),
+  reading: z.string().max(4000),
   status: z.enum(["confirmed", "unclear", "missing", "not checked"]),
   wasConfirmed: z.boolean().optional(),
   flag: z.enum(["none", "check_original"]),
   blocker: z.enum(["price", "deadline", "can_wait"]).nullable(),
-  why: z.string(),
+  why: z.string().max(4000),
   approved: z.boolean(),
   replySource: z.string().max(4000).optional(),
   edited: z.boolean().optional(),
-  originalReading: z.string().optional(),
+  originalReading: z.string().max(4000).optional(),
 });
-export type Item = Point & {
-  wasConfirmed?: boolean;
-  replySource?: string;
-  edited?: boolean;
-  originalReading?: string;
-};
+export type Item = z.infer<typeof pointSchema>;
 export const draftSchema = z
   .object({
     message: z.string().max(4000),
@@ -38,13 +33,18 @@ export const draftSchema = z
         sample: z.boolean(),
         tone: z.enum(["Email", "WhatsApp"]).optional(),
         excluded: z.array(z.string()).optional(),
+        edits: z.record(z.string(), z.string()).optional(),
+        issue: z.string().optional(),
       })
       .nullable(),
   })
   .transform((draft) => {
     // Older tab drafts may predate the source checks or edit approval.
     const result = draft.result;
-    if (result)
+    if (result) {
+      result.points.push(
+        ...findGaps(result.points, result.unavailable && !result.sample),
+      );
       for (const item of [...result.points, ...(result.originalPoints ?? [])]) {
         if (result.unavailable && !result.sample && item.status === "missing") {
           item.status = "not checked";
@@ -66,9 +66,14 @@ export const draftSchema = z
           }
         }
       }
+    }
     return draft;
   });
 export type Draft = z.infer<typeof draftSchema>;
+export function restoreDraft() {
+  const raw = sessionStorage.getItem(draftKey);
+  return raw ? draftSchema.parse(JSON.parse(raw)) : null;
+}
 export function savedSample(unavailable = false): Draft {
   return {
     message: sample,
@@ -95,7 +100,7 @@ export function checkedDraft(
     ? savedSample(true)
     : checked;
 }
-export const example: Item[] = groups.flatMap((group) =>
+const samplePoints: Item[] = groups.flatMap((group) =>
   group.points.map((p) => {
     const category = p.category.toLowerCase();
     const entry = checklist.find((c) => c.category === category);
@@ -110,6 +115,16 @@ export const example: Item[] = groups.flatMap((group) =>
     });
   }),
 );
+export const example: Item[] = [...samplePoints, ...findGaps(samplePoints)];
+
+export function removePoint(items: Item[], item: Item, unavailable = false) {
+  const rest = items.filter((p) => p !== item);
+  const missing = findGaps(rest, unavailable).find(
+    (p) => p.category === item.category,
+  );
+  return missing ? [...rest, missing] : rest;
+}
+
 export function editPoint(item: Item, reading: string): Item {
   return {
     ...item,
@@ -142,7 +157,7 @@ function copyPoint(item: Item) {
   if (item.edited) lines.push("Your edit: " + item.reading);
   else if (!item.quote) lines.push(item.reading);
   else lines.push("Interpretation: " + item.reading);
-  if (item.approved) lines.push("Approved by you");
+  if (item.approved) lines.push("Approved for estimate by you");
   return lines.join("\n");
 }
 export function title(value: string) {
@@ -166,6 +181,7 @@ export function outputs(items: Item[]) {
     )
     .map((p) => ({
       category: title(p.category),
+      estimateOnly: p.approved && p.status !== "confirmed",
       resolved: p.approved || p.status === "confirmed",
       text:
         p.approved || p.status === "confirmed" ? wording(p) : "To be confirmed",

@@ -28,6 +28,39 @@ const change = {
   vague: false,
   contradicts: false,
 };
+test("two new features fill a single gap and can be approved together or separately", async () => {
+  const text = "Add search and a wishlist.";
+  respond(
+    ...["search", "wishlist"].map((quote) => ({
+      ...change,
+      quote,
+      reading: quote,
+      category: "features",
+      target: null,
+      relation: "new",
+    })),
+  );
+  const review: Review = await (await post(text, "both")).json();
+  for (const selected of [review.proposals, review.proposals.slice(1)]) {
+    const next = applyReply(example, text, selected);
+    expect(
+      next.filter((p) => p.category === "features").map((p) => p.quote),
+    ).toEqual(selected.map((p) => p.point.quote));
+  }
+});
+test("rejects an oversized previous brief before calling AI", async () => {
+  const res = await POST(
+    new Request("http://localhost/api/reply", {
+      method: "POST",
+      body: JSON.stringify({
+        reply: "Add search",
+        points: Array(101).fill(example[0]),
+      }),
+    }),
+  );
+  expect(res.status).toBe(400);
+  expect(create).not.toHaveBeenCalled();
+});
 function post(reply: string, ip: string) {
   return POST(
     new Request("http://localhost/api/reply", {
@@ -72,13 +105,20 @@ test("compares all four groups and applies only selected changes without mutatin
     "conflicting",
     "new",
   ]);
-  expect(result.unanswered).toEqual(["design", "deadline"]);
+  expect(result.unanswered).toEqual([
+    "design",
+    "deadline",
+    "responsibilities",
+    "definition of done",
+  ]);
   expect(result.proposals[2].point.status).toBe("unclear");
   expect(applyReply(example, reply, [])).toEqual(example);
   const selected = applyReply(example, reply, result.proposals.slice(0, 2));
   expect(selected[0].quote).toBe("Four pages");
   expect(selected[1]).toEqual(example[1]);
-  expect(selected.at(-1)?.category).toBe("features");
+  expect(selected.find((p) => p.quote === "Add search")?.category).toBe(
+    "features",
+  );
   expect(example[0].quote).toContain("three pages");
   const draft = savedSample();
   const saved = draftSchema.parse({
@@ -119,7 +159,14 @@ test("invalid replies never call Gemini and outages leave the brief untouched", 
   expect(await (await post("hello", "offline")).json()).toMatchObject({
     proposals: [],
     unavailable: true,
-    unanswered: ["design", "deadline", "budget"],
+    unanswered: [
+      "design",
+      "deadline",
+      "budget",
+      "features",
+      "responsibilities",
+      "definition of done",
+    ],
   });
 });
 test("reply checks are rate limited", async () => {

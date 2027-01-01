@@ -17,6 +17,7 @@ export type Review = {
   proposals: Proposal[];
   unanswered: string[];
   unavailable: boolean;
+  issue?: string;
 };
 
 export function compare(
@@ -90,8 +91,19 @@ export function applyReply(items: Item[], reply: string, selected: Proposal[]) {
   for (const { point, target } of selected) {
     if (point.flag !== "none" || !findQuote(reply, point.quote)) continue;
     const item = { ...point, replySource: reply };
-    if (target === null) next.push(item);
-    else if (items[target]?.category === point.category) next[target] = item;
+    if (target === null) {
+      next.push(item);
+      continue;
+    }
+    const old = items[target];
+    if (old?.category !== point.category) continue;
+    // Several selected additions may fill one empty checklist category.
+    if (
+      next[target] !== old &&
+      (old.status === "missing" || old.status === "not checked")
+    )
+      next.push(item);
+    else next[target] = item;
   }
   return next;
 }

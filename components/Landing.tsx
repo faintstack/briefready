@@ -27,7 +27,7 @@ export function BakeryPreview() {
             <rect x="2" y="4" width="20" height="16" rx="3" />
             <path d="m3 6 9 7 9-7" />
           </svg>
-          Client message <small>Sample request</small>
+          Client message <small>Sample excerpt</small>
         </h2>
         <blockquote>
           {parts.map(({ text, status }, i) =>

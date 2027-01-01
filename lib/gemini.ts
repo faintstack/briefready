@@ -2,12 +2,29 @@
 import { z } from "zod";
 import checklist from "../data/checklist.json";
 
+export function issueFor(error: unknown) {
+  const status =
+    error && typeof error === "object" && "status" in error
+      ? error.status
+      : null;
+  if (status === 429)
+    return "The AI request limit has been reached. Try again later.";
+  if (error instanceof SyntaxError || error instanceof z.ZodError)
+    return "The AI returned an invalid response. Check the request manually.";
+  if (
+    error instanceof Error &&
+    /timeout|timed out/i.test(error.name + " " + error.message)
+  )
+    return "The AI check timed out. Try a shorter message.";
+  return "AI is unavailable. Check the original wording manually.";
+}
+
 const output = z.object({
   points: z.array(
     z.object({
       category: z.enum([...checklist.map((item) => item.category), "design"]),
       quote: z.string().max(4000).nullable(),
-      reading: z.string().trim().min(1),
+      reading: z.string().trim().min(1).max(4000),
       vague: z.boolean(),
       contradicts: z.boolean(),
     }),

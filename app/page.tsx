@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 import Workspace from "../components/Workspace";
 import DeskArt from "../components/DeskArt";
@@ -42,8 +43,6 @@ export default function Page() {
             </a>
           </div>
         </div>
-        <BakeryPreview />
-        <Examples />
         <section id="demo" className="content" aria-labelledby="demo-heading">
           <div className="demoTitle">
             <h2 id="demo-heading">Check a request</h2>
@@ -64,6 +63,8 @@ export default function Page() {
           </div>
           <Workspace />
         </section>
+        <BakeryPreview />
+        <Examples />
         <section id="how-it-works" className="steps">
           <h2>How it works</h2>
           <ol>
@@ -74,7 +75,8 @@ export default function Page() {
               <h3>Check</h3>Review the highlighted quotes and flag any blockers.
             </li>
             <li>
-              <h3>Ask</h3>Choose questions and copy them for email or WhatsApp.
+              <h3>Ask</h3>Edit your questions and copy them for email or
+              WhatsApp.
             </li>
             <li>
               <h3>Sign off</h3>Review the scope and save a PDF to share with
@@ -89,6 +91,10 @@ export default function Page() {
           </a>
         </section>
       </main>
+      <footer className="siteFooter">
+        <span>BriefReady</span>
+        <Link href="/eval">Evaluation scorecard</Link>
+      </footer>
     </div>
   );
 }

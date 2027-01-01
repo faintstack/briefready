@@ -84,6 +84,53 @@ export function unresolved(point: Point) {
   return !point.approved && point.status !== "confirmed";
 }
 
+// Quote only verified wording. Suggested choices are questions, never scope.
+export function clarification(point: Point) {
+  const { category, quote } = point;
+  const fallback =
+    checklist.find((item) => item.category === category)?.question ??
+    "Could you share a design reference?";
+  if (!quote || point.flag !== "none" || quote.length > 140) return fallback;
+  const subject = "You mentioned “" + quote + "”. ";
+  switch (category) {
+    case "design":
+      return subject + "Could you share an example of the style you want?";
+    case "deadline":
+      return subject + "What exact date should the site go live?";
+    case "budget":
+      return subject + "What spending limit should I use for the quote?";
+    case "features":
+      if (/\b(ordering|orders|checkout)\b/i.test(quote))
+        return (
+          subject +
+          "Should customers send an order by message, pay on the site, or use another method?"
+        );
+      return (
+        subject + "What should a visitor be able to do from start to finish?"
+      );
+    default:
+      return subject + fallback;
+  }
+}
+
+export function questionChoices(items: Point[]) {
+  const choices: Record<string, string> = {};
+  for (const p of items.filter(unresolved)) {
+    if (p.flag !== "none") continue;
+    const question = clarification(p);
+    if (p.category === "budget")
+      choices[question] =
+        "Is there a fixed spending limit, a flexible range, or a budget still to be decided?";
+    if (p.category === "responsibilities")
+      choices[question] =
+        "Who will supply materials and approve the work — you, a teammate, or someone else?";
+    if (p.category === "features" && !p.quote)
+      choices[question] =
+        "Should visitors browse information, send an enquiry, place an order, or do something else?";
+  }
+  return choices;
+}
+
 export function readiness(points: readonly Point[]) {
   const pending = points.filter(unresolved);
   const price = pending.filter((p) => p.blocker === "price").length;
@@ -99,10 +146,7 @@ export function questions(points: readonly Point[]) {
       priority[a.blocker ?? "can_wait"] - priority[b.blocker ?? "can_wait"],
   );
   for (const point of pending) {
-    const item = checklist.find((entry) => entry.category === point.category);
-    result.add(
-      item?.question ?? "Could you clarify the " + point.category + "?",
-    );
+    result.add(clarification(point));
     if (result.size === 5) break;
   }
   return [...result];

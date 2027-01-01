@@ -1,4 +1,5 @@
-﻿import React, { useState } from "react";
+import { useCheck } from "./useCheck";
+import React, { useState } from "react";
 import { title, wording, type Item } from "../lib/draft";
 import { applyReply, type Review, type Proposal } from "../lib/reply";
 import SourceDrawer from "./SourceDrawer";
@@ -17,28 +18,12 @@ export default function ReplyCheck({
   const [base, setBase] = useState<Item[]>();
   const [selected, setSelected] = useState<Proposal[]>([]);
   const [source, setSource] = useState<Item | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState("");
-  async function check() {
-    setBusy(true);
+  const { busy, notice, setNotice, check, cancel } = useCheck();
+  function submit() {
     setBase(items);
     setReview(null);
     setSelected([]);
-    setNotice("");
-    try {
-      const response = await fetch("/api/reply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ points: items, reply }),
-      });
-      const data = await response.json();
-      if (!response.ok) setNotice(data.error);
-      else setReview(data);
-    } catch {
-      setNotice("Could not check the reply. Your brief is unchanged.");
-    } finally {
-      setBusy(false);
-    }
+    void check<Review>("/api/reply", { points: items, reply }, setReview);
   }
   return (
     <section className="followup reply">
@@ -69,18 +54,22 @@ export default function ReplyCheck({
           setNotice("");
         }}
       />
-      <button disabled={busy || !reply.trim()} onClick={check}>
-        {busy ? "Checking reply..." : "Check reply"}
+      <button disabled={!reply.trim()} onClick={busy ? cancel : submit}>
+        {busy ? "Cancel check" : "Check reply"}
       </button>
-      <p role="status">{notice}</p>
+      <p role="status">{busy ? "Checking the client reply..." : notice}</p>
+      {review?.unavailable && (
+        <p role="alert">
+          {review.issue ?? "AI is unavailable. Check the reply manually."} Your
+          brief is unchanged.
+        </p>
+      )}
       {review &&
+        !review.unavailable &&
         (base !== items ? (
           <p>The brief changed. Check the reply again before approving.</p>
         ) : (
           <>
-            {review.unavailable && (
-              <p role="alert">AI is unavailable. Check the reply manually.</p>
-            )}
             {source && (
               <SourceDrawer
                 item={source}
@@ -137,6 +126,8 @@ export default function ReplyCheck({
                                         ...selected.filter(
                                           (p) =>
                                             target === null ||
+                                            (change.kind === "new" &&
+                                              p.kind === "new") ||
                                             p.target !== target,
                                         ),
                                         change,
@@ -145,7 +136,7 @@ export default function ReplyCheck({
                                 )
                               }
                             />{" "}
-                            {target === null
+                            {target === null || kind === "new"
                               ? "Add to brief"
                               : "Replace current point"}
                           </label>
@@ -157,7 +148,7 @@ export default function ReplyCheck({
                   })}
               </div>
             ))}
-            <h4>Still unanswered</h4>
+            <h4>Still unanswered if all changes are accepted</h4>
             <p>
               {review.unanswered.map(title).join(", ") || "None identified."}
             </p>

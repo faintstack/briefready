@@ -21,6 +21,16 @@ const point = {
   vague: false,
   contradicts: false,
 };
+test("quota errors explain the fallback without exposing provider details", async () => {
+  create.mockRejectedValueOnce({
+    status: 429,
+    message: "private provider error",
+  });
+  const result = await analyse("modern website");
+  expect(result.issue).toContain("request limit");
+  expect(JSON.stringify(result)).not.toContain("private provider");
+  expect(result.points.every((p) => p.status === "not checked")).toBe(true);
+});
 function respond(...points: unknown[]) {
   create.mockResolvedValueOnce({ output_text: JSON.stringify({ points }) });
 }
