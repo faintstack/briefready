@@ -20,3 +20,4 @@
 - Polished the landing page with a marked-up bakery sample beside its brief, three feature examples and a closing demo link. Verified both demo links and checked widths of 320, 390 and 1360 pixels.
 - Switched to ivory and forest green. The preview pairs highlighted client quotes with numbered brief entries. Checked the responsive layout at 320, 390, 1000 and 1360 pixels.
 - Brightened the workspace and added original envelope and highlighter illustrations. Checked six viewport widths and corrected the envelope placement on phones.
+- Clarified the preview status bands and interactive brief layout. Checked tracked files and outgoing changes for credential patterns and the local key. No matches found. The local environment file remains ignored.

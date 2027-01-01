@@ -63,7 +63,7 @@ Later, only if asked: tap-to-answer question options, readiness meter, Hinglish.
 - Show the product through the saved sample. Match highlighted phrases to brief entries with numbered references and leave missing details unnumbered. Stack the two panes on phones.
 - Give three working features generous spacing and a small example from the app for each. Then show the existing interactive demo with compact, clearly separated Brief, Deliverables and Questions.
 - Show How it works in four steps — Paste, Check, Ask, Sign off. Close with a short invitation and a second "Try the demo" button. Both buttons scroll to the same editor.
-- Show Confirmed #99F2BB, Unclear #FFDC63 and Missing #FFB5C7 in three columns on desktop and stack them on phones. Always show the words. Highlight only sourced quotes.
+  - Use Confirmed #99F2BB, Unclear #FFDC63 and Missing #FFB5C7. Stack tinted status bands in the preview. In the interactive brief, use three columns on desktop and stack them on phones. Always show the words. Highlight only sourced quotes.
 - Keep keyboard focus visible. Avoid gradients, glow, glass, emoji, all-caps labels, card shadows and fade-ins.
 - Use plain button text such as "Copy questions" and "Save as PDF".
 
