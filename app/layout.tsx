@@ -10,7 +10,13 @@ export const metadata = { title: "BriefReady" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className={sans.variable + " " + serif.variable}>{children}</body>
+      {/* Chrome extensions can add __processed_* attributes before hydration. */}
+      <body
+        className={sans.variable + " " + serif.variable}
+        suppressHydrationWarning
+      >
+        {children}
+      </body>
     </html>
   );
 }

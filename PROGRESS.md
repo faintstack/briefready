@@ -6,3 +6,5 @@
 - Step 1A complete. The paste box and marked-up sample use side-by-side columns on desktop and two tabs on phones. Checked at 1360, 390 and 320 pixels. Three tests passed.
 - Step 1B added the checklist, vague words, source checks, missing items and question ordering. The sample uses the shared quote matcher. Custom analysis and brief editing are pending.
 - Step 1C connected server-side Gemini, Zod validation, one shared quote retry, a five-per-minute in-memory IP limit and checklist fallback. All 20 tests passed. Verified live analysis with a made-up bakery request. Demo notice shown because billing tier is unknown. Brief editing remains pending.
+- Design B replaced the original split layout. The home page now has a charcoal editor, mint accents and a three-column brief that stacks on phones. Removed the preview routes.
+- Chrome added an unexpected body attribute absent from server HTML. Suppressed hydration warnings on the body only. A fresh Chrome load showed no Next.js issue indicator and Try a sample worked.
