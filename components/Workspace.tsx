@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 
+import ReplyCheck from "./ReplyCheck";
 import Brief from "./Brief";
 import {
   checkedDraft,
@@ -26,7 +27,9 @@ export default function Workspace() {
   const result = useRef<HTMLElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const groups = sections(analysis?.points ?? example);
+  const groups = sections(
+    analysis?.points.filter((p) => !p.replySource) ?? example,
+  );
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem(key);
@@ -193,6 +196,23 @@ export default function Workspace() {
                   : undefined
               }
             />
+            {analysis && (
+              <ReplyCheck
+                items={analysis.points}
+                original={analysis.originalPoints}
+                apply={(points) =>
+                  save({
+                    ...draft,
+                    result: {
+                      ...analysis,
+                      originalPoints:
+                        analysis.originalPoints ?? analysis.points,
+                      points,
+                    },
+                  })
+                }
+              />
+            )}
           </>
         )}
       </section>

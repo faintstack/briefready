@@ -5,7 +5,7 @@ import { vagueWords } from "./source";
 import checklist from "../data/checklist.json";
 
 export const draftKey = "briefready.draft.v1";
-const point = z.object({
+export const pointSchema = z.object({
   category: z.string(),
   quote: z.string().nullable(),
   reading: z.string(),
@@ -14,16 +14,22 @@ const point = z.object({
   blocker: z.enum(["price", "deadline", "can_wait"]).nullable(),
   why: z.string(),
   approved: z.boolean(),
+  replySource: z.string().max(4000).optional(),
   edited: z.boolean().optional(),
   originalReading: z.string().optional(),
 });
-export type Item = Point & { edited?: boolean; originalReading?: string };
+export type Item = Point & {
+  replySource?: string;
+  edited?: boolean;
+  originalReading?: string;
+};
 export const draftSchema = z.object({
   message: z.string().max(4000),
   show: z.boolean(),
   result: z
     .object({
-      points: z.array(point),
+      points: z.array(pointSchema),
+      originalPoints: z.array(pointSchema).optional(),
       vagueWords: z.array(z.string()),
       unavailable: z.boolean(),
       sample: z.boolean(),
@@ -63,7 +69,7 @@ export const example: Item[] = groups.flatMap((group) =>
   group.points.map((p) => {
     const category = p.category.toLowerCase();
     const entry = checklist.find((c) => c.category === category);
-    return point.parse({
+    return pointSchema.parse({
       ...p,
       category,
       status: group.status.toLowerCase(),

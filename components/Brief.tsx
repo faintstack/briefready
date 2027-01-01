@@ -83,6 +83,7 @@ export default function Brief({
                 ) : (
                   <>
                     <div>{p.reading}</div>
+                    {p.replySource && <small>From client reply</small>}
                     {unresolved(p) && (
                       <div className="blocker">
                         <select

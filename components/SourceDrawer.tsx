@@ -18,6 +18,7 @@ export default function SourceDrawer({
   useEffect(() => {
     ref.current?.showModal();
   }, []);
+  message = item.replySource ?? message;
   let fake = "Please include a rooftop observatory.";
   if (demo) {
     let n = 2;
@@ -56,7 +57,7 @@ export default function SourceDrawer({
           </p>
         )}
       </div>
-      <h3>Client message</h3>
+      <h3>{item.replySource ? "Client reply" : "Client message"}</h3>
       <blockquote>
         {match ? (
           <>
@@ -69,7 +70,7 @@ export default function SourceDrawer({
         )}
       </blockquote>
       <h3>
-        {saved
+        {saved && !item.replySource
           ? "Saved sample reading"
           : item.status === "missing"
             ? "Checklist gap"

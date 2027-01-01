@@ -14,3 +14,4 @@
 - Feature 4 shows readiness, blocker counts and reasons. Changing tags updates question priority and persists in the tab. Verified both readiness states and reload in the browser. All 29 tests passed.
 - Feature 5 adds /signoff for the active tab, verified client quotes, pending categories, acceptance criteria and a print stylesheet for Save as PDF. Checked the bakery sign-off in the browser. All 31 tests passed.
 - Feature 6 adds Email and WhatsApp previews. Unchecking questions changes the copied message without altering blockers. Tone and exclusions stay in the tab draft.
+- Feature 7 adds POST /api/reply and Reply Check. It compares the active brief with the reply, verifies quotes against the reply, and applies only selected proposals after approval. The original brief stays in the tab draft. A live made-up reply returned a changed page count, new budget and new feature.

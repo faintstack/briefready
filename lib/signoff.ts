@@ -10,7 +10,7 @@ export function signoff(message: string, items: Item[]) {
     const match =
       item.status === "confirmed" &&
       item.flag === "none" &&
-      findQuote(message, item.quote);
+      findQuote(item.replySource ?? message, item.quote);
     if (!match) pending.add(title(item.category));
     else if (item.category === "definition of done") criteria.add(match.quote);
     else scope.add(match.quote);

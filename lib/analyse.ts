@@ -4,6 +4,21 @@ import { extract } from "./gemini";
 
 export async function analyse(message: string) {
   const candidates = await extract(message).catch(() => null);
+  const { checked, unavailable } = await verify(message, candidates);
+  const points = [...checked, ...findGaps(checked)];
+  return {
+    points,
+    questions: questions(points),
+    vagueWords: vagueWords(message),
+    unavailable,
+  };
+}
+export type Analysis = Awaited<ReturnType<typeof analyse>>;
+
+export async function verify(
+  message: string,
+  candidates: import("./brief").Candidate[] | null,
+) {
   const failed = candidates?.filter((p) => !findQuote(message, p.quote)) ?? [];
   // Share a single repair call across all unmatched points.
   const repairs = failed.length
@@ -29,12 +44,5 @@ export async function analyse(message: string) {
       }),
     );
   }
-  const points = [...checked, ...findGaps(checked)];
-  return {
-    points,
-    questions: questions(points),
-    vagueWords: vagueWords(message),
-    unavailable: !candidates || !repairs,
-  };
+  return { checked, unavailable: !candidates || !repairs };
 }
-export type Analysis = Awaited<ReturnType<typeof analyse>>;

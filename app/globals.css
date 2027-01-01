@@ -485,3 +485,58 @@ mark {
   padding: 20px;
   border-radius: 10px;
 }
+.reply textarea {
+  display: block;
+  width: 100%;
+  min-height: 130px;
+  padding: 16px;
+  background: #1a201f;
+  border: 1px solid #647b75;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+.reply > button {
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: #101715;
+}
+.reply summary,
+.reply label {
+  display: block;
+  cursor: pointer;
+  margin: 12px 0;
+}
+.reply summary,
+.proposal button {
+  color: var(--mint);
+}
+.reply input {
+  accent-color: var(--mint);
+}
+.reply h4 {
+  font-size: 18px;
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  margin: 24px 0 10px;
+  color: var(--mint);
+}
+.proposal {
+  margin: 18px 0;
+}
+.proposal blockquote {
+  font:
+    19px var(--serif),
+    serif;
+  color: #f6f5ee;
+}
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 12px;
+}
+.comparison small {
+  display: block;
+  color: var(--soft);
+  margin: 8px 0;
+}
