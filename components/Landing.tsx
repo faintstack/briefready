@@ -56,23 +56,20 @@ export function Examples() {
     <section className="examples" id="features" aria-label="Features">
       <article className="Confirmed">
         <div className="snippet">
+          <small>Quote found</small>
           <blockquote>
             <mark>{scope.points[1].quote}</mark>
           </blockquote>
-          <small>Quote found</small>
         </div>
         <h2>Check the source</h2>
-        <p>
-          See the exact words behind a requirement and compare them with the
-          interpretation.
-        </p>
+        <p>Compare the client’s exact words with the AI’s interpretation.</p>
       </article>
       <article className="Unclear">
         <div className="snippet">
           <small>Blocks deadline</small>
           <blockquote>“{unclear.points[1].quote}”</blockquote>
         </div>
-        <h2>Spot quote blockers</h2>
+        <h2>Spot a vague deadline</h2>
         <p>Flag details that could change the price or push back delivery.</p>
       </article>
       <article className="Missing">
@@ -81,10 +78,7 @@ export function Examples() {
           <blockquote>{missing.points[0].reading}</blockquote>
         </div>
         <h2>Ask the client</h2>
-        <p>
-          Choose the questions that matter and copy a message for email or
-          WhatsApp.
-        </p>
+        <p>Pick your questions and copy them for email or WhatsApp.</p>
       </article>
     </section>
   );

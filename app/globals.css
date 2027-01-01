@@ -108,7 +108,7 @@ mark {
 .tagline {
   text-align: center;
   font:
-    400 clamp(46px, 6.1vw, 94px)/1.03 var(--serif),
+    400 clamp(44px, 5.1vw, 76px)/1.09 var(--serif),
     Georgia,
     serif;
   letter-spacing: -0.055em;
@@ -551,7 +551,7 @@ mark {
 .hero {
   position: relative;
   text-align: center;
-  padding: clamp(64px, 7vw, 112px) 0 clamp(64px, 6vw, 96px);
+  padding: clamp(56px, 5.7vw, 86px) 0 clamp(52px, 4.8vw, 76px);
   margin: 0 calc(-100% / 18);
   overflow: hidden;
 }
@@ -565,8 +565,8 @@ mark {
   display: inline-flex;
   align-items: center;
   gap: 18px;
-  padding: 15px 28px;
-  border-radius: 9px;
+  padding: 14px 26px;
+  border-radius: 100px;
   background: var(--mint);
   color: #101715;
   font-weight: 600;
@@ -592,6 +592,15 @@ mark {
   flex-wrap: wrap;
   gap: 4px 16px;
   margin-bottom: 16px;
+}
+.demoTitle span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.demoTitle svg {
+  color: var(--mint);
+  flex-shrink: 0;
 }
 .demoTitle h2,
 .steps h2 {
@@ -845,13 +854,25 @@ mark {
 .snippet {
   min-height: 182px;
   padding: 24px;
-  border-top: 2px solid var(--color);
-  background: #1a201f;
+  position: relative;
+  border-radius: 16px 0 16px 16px;
+  background: color-mix(in srgb, var(--color) 10%, #1a201f);
+  clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
   gap: 16px;
+}
+.snippet::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  border-bottom-left-radius: 8px;
+  background: var(--color);
 }
 .snippet small {
   font-weight: 500;
