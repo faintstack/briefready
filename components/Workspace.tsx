@@ -1,30 +1,48 @@
 "use client";
 
-import type { Analysis } from "../lib/analyse";
-import React, { useRef, useState } from "react";
-import { sample, sampleParts, groups as sampleGroups } from "../lib/sample";
+import Brief from "./Brief";
+import { draftSchema, example, sections, type Draft } from "../lib/draft";
+import React, { useEffect, useRef, useState } from "react";
+import { sample, sampleParts } from "../lib/sample";
 
+const key = "briefready.draft.v1";
 export default function Workspace() {
-  const [message, setMessage] = useState("");
-  const [show, setShow] = useState(false);
+  const [draft, setDraft] = useState<Draft>({
+    message: "",
+    show: false,
+    result: null,
+  });
+  const [storageError, setStorageError] = useState(false);
+  const { message, show, result: analysis } = draft;
   const input = useRef<HTMLTextAreaElement>(null);
   const result = useRef<HTMLElement>(null);
-
-  const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const groups = analysis
-    ? sampleGroups.map(({ status }) => ({
-        status,
-        points: analysis.points.filter(
-          (p) => p.status === status.toLowerCase(),
-        ),
-      }))
-    : sampleGroups;
+  const groups = sections(analysis?.points ?? example);
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (raw) {
+        const saved = draftSchema.parse(JSON.parse(raw));
+        queueMicrotask(() => setDraft(saved));
+      }
+    } catch {
+      queueMicrotask(() => setStorageError(true));
+    }
+  }, []);
+  function save(next: Draft) {
+    setDraft(next);
+    try {
+      if (next.message) sessionStorage.setItem(key, JSON.stringify(next));
+      else sessionStorage.removeItem(key);
+      setStorageError(false);
+    } catch {
+      setStorageError(true);
+    }
+  }
   async function check() {
     setBusy(true);
-    setShow(false);
-    setAnalysis(null);
+
     requestAnimationFrame(() => result.current?.focus());
     setError("");
     try {
@@ -38,8 +56,13 @@ export default function Workspace() {
         setError(data.error);
         return;
       }
-      setAnalysis(data);
-      setShow(true);
+      save(
+        draftSchema.parse({
+          message,
+          show: true,
+          result: { ...data, sample: false },
+        }),
+      );
     } catch {
       setError("Could not reach BriefReady. Try again.");
     } finally {
@@ -48,9 +71,7 @@ export default function Workspace() {
   }
 
   function change(value: string) {
-    setMessage(value);
-    setShow(false);
-    setAnalysis(null);
+    save({ message: value, show: false, result: null });
     setError("");
   }
   return (
@@ -62,14 +83,22 @@ export default function Workspace() {
             disabled={busy}
             onClick={() => {
               if (show) {
-                setShow(false);
+                save({ ...draft, show: false });
                 requestAnimationFrame(() => input.current?.focus());
               } else if (message) {
                 change("");
                 input.current?.focus();
               } else {
-                change(sample);
-                setShow(true);
+                save({
+                  message: sample,
+                  show: true,
+                  result: {
+                    sample: true,
+                    points: example,
+                    vagueWords: [],
+                    unavailable: false,
+                  },
+                });
               }
             }}
           >
@@ -111,6 +140,12 @@ export default function Workspace() {
           </button>
         </div>
       </div>
+      {storageError && (
+        <p role="alert">
+          Draft storage unavailable. Keep this tab open and copy your work
+          before leaving.
+        </p>
+      )}
       <section ref={result} tabIndex={-1} aria-label="Project brief">
         <p role="status">
           {busy
@@ -120,49 +155,33 @@ export default function Workspace() {
                 ? "AI is unavailable. Check the original message before using this brief."
                 : "")}
         </p>
-        {!busy && !error && (analysis || !message || show) && (
+
+        {!busy && (analysis || !message) && (
           <>
             <div className="caption">
-              <h2>{analysis ? "Project brief" : "Sample brief"}</h2>
-              {!analysis && <span>Bakery website</span>}
+              <h2>
+                {analysis && !analysis.sample
+                  ? "Project brief"
+                  : "Sample brief"}
+              </h2>
+              {(!analysis || analysis.sample) && <span>Bakery website</span>}
             </div>
-            <div className="grid">
-              {groups.map(({ status, points }) => (
-                <section key={status} className={status}>
-                  <h3>
-                    <span>{status}</span>
-                    <small>{points.length}</small>
-                  </h3>
-                  {points.map(({ category, reading }, i) => (
-                    <p key={i}>
-                      <strong>
-                        {category.charAt(0).toUpperCase() + category.slice(1)}
-                      </strong>
-                      {reading}
-                    </p>
-                  ))}
-                </section>
-              ))}
-            </div>
+            {analysis && analysis.vagueWords.length > 0 && (
+              <p className="vague">
+                Vague wording: {analysis.vagueWords.join(", ")}
+              </p>
+            )}
+            <Brief
+              key={analysis ? "draft" : "preview"}
+              items={analysis?.points ?? example}
+              update={
+                analysis
+                  ? (points) =>
+                      save({ ...draft, result: { ...analysis, points } })
+                  : undefined
+              }
+            />
           </>
-        )}
-        {analysis && !busy && !error && (
-          <div className="followup">
-            {" "}
-            {analysis.vagueWords.length > 0 && (
-              <p>Vague wording: {analysis.vagueWords.join(", ")}</p>
-            )}
-            {analysis.questions.length > 0 && (
-              <div>
-                <h3>Questions for the client</h3>
-                <ol className="list-decimal pl-5">
-                  {analysis.questions.map((q) => (
-                    <li key={q}>{q}</li>
-                  ))}
-                </ol>
-              </div>
-            )}
-          </div>
         )}
       </section>
     </>

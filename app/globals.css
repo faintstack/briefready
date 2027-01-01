@@ -315,3 +315,48 @@ mark {
     margin-top: 10px;
   }
 }
+.brief button {
+  color: var(--mint);
+  font-size: 15px;
+  margin-right: 16px;
+}
+.brief button:hover {
+  text-decoration: underline;
+}
+.point {
+  margin-top: 18px;
+  color: #c5cfcc;
+  overflow-wrap: anywhere;
+}
+.point small,
+.point label {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+}
+.point label {
+  cursor: pointer;
+  padding: 6px 0;
+}
+.point input {
+  accent-color: var(--mint);
+}
+.point textarea {
+  width: 100%;
+  padding: 10px;
+  min-height: 105px;
+  background: #1a201f;
+  border: 1px solid var(--mint);
+  border-radius: 6px;
+  color: white;
+}
+.brief .followup p {
+  margin-bottom: 10px;
+}
+.brief .followup span {
+  color: var(--mint);
+}
+.vague {
+  margin-bottom: 20px;
+  color: #ffe08a;
+}
