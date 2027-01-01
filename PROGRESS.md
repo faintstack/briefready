@@ -16,3 +16,4 @@
 - Feature 6 adds Email and WhatsApp previews. Unchecking questions changes the copied message without altering blockers. Tone and exclusions stay in the tab draft.
 - Feature 7 adds POST /api/reply and Reply Check. It compares the active brief with the reply, verifies quotes against the reply, and applies only selected proposals after approval. The original brief stays in the tab draft. A live made-up reply returned a changed page count, new budget and new feature.
 - Updated evidence handling across the brief, clipboard, deliverables and sign-off. Negated statements stay unclear, partial words fail matching, edits need approval and unavailable checklist results show Not checked. Added regression tests and refreshed the README screenshot.
+- Updated the one-page layout and design spec. Header links and Try the demo scroll to the correct sections. Checked the saved sample at 320px, 390px and 1360px. The question preview stacks below its controls on phones.

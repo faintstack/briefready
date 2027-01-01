@@ -136,7 +136,7 @@ export default function Brief({
                       <small>Check original</small>
                     )}
                     {update && (
-                      <div>
+                      <div className="pointActions">
                         <button
                           disabled={!!editing}
                           onClick={() => {

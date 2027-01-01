@@ -59,7 +59,9 @@ Later, only if asked: tap-to-answer question options, readiness meter, Hinglish.
 - Use the tagline "Build what they asked for, not what you guessed" with the second line in mint italics.
 - Charcoal background #0D1010, editor #1A201F, warm white #F6F5EE, mint accents and primary action #A2E6CF. Keep the fine flowing lines behind the editor subtle.
 - Use Source Serif 4 for the tagline and client message, IBM Plex Sans for controls and the brief.
-- Center the paste box above the brief. Start empty with "Try a sample" and a clearly labelled bakery sample brief. Keep the character count and "Check this request" visible.
+- Use one page in this order. The header links to Features, Demo and How it works. The hero shows the current tagline, one line explaining the product and a "Try the demo" button that scrolls to the demo.
+- Show three short features that work today. Follow them with the existing paste box, "Try a sample", character count and "Check this request". Keep the sample clearly labelled. Put compact results below the editor with clear spacing between Brief, Deliverables and Questions.
+- Finish with How it works in four steps — Paste, Check, Ask, Sign off.
 - Show Confirmed #BFE8B0, Unclear #FFE08A and Missing #FFC2C7 in three columns on desktop and stack them on phones. Always show the words. Highlight only sourced quotes.
 - Keep keyboard focus visible. Avoid gradients, glow, glass, emoji, all-caps labels, card shadows and fade-ins.
 - Use plain button text such as "Copy questions" and "Save as PDF".
