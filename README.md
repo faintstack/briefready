@@ -6,6 +6,8 @@ BriefReady turns a client message into an editable project brief. Freelancers ca
 
 **Demo: use made-up requests only.** Choose **Try a sample** to explore a saved brief without an API key.
 
+![BriefReady homepage with the client message editor and Try a sample option](docs/briefready.png)
+
 ## Try a request
 
 > We need a three-page website. Make it modern and launch it quickly.
@@ -18,8 +20,6 @@ BriefReady turns a client message into an editable project brief. Freelancers ca
 | Missing   | No content owner stated | Ask who supplies copy and images. |
 
 This example illustrates the review. The exact extraction can vary.
-
-![Earlier version of the BriefReady workspace showing quotes and blockers](docs/workspace.png)
 
 ## From request to sign-off
 
