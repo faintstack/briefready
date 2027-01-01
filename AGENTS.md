@@ -54,15 +54,15 @@ Later, only if asked: tap-to-answer question options, readiness meter, Hinglish.
 `data/tests.json` holds about 20 cases with expected answers that I review by hand: vague wording, contradictions, unclear deadlines, several deliverables, vague design wishes, missing details, client replies that change or contradict, prompt injection.
 `npm run eval` measures gap recall (target 80%), gap precision (80%), false confirmation rate (0%), source matching (95%). Report real numbers even if they miss.
 
-## Design direction: "marked-up page"
-The client's message looks like a document being marked with highlighters. That is the one memorable element; everything else stays quiet.
-- Colours: white #FFFFFF, ink #17181A, grey line #D9DCE1, highlighters: confirmed #BFE8B0, unclear #FFE08A, missing #FFC2C7. One action colour: #1F4FD8.
-- Type: Source Serif 4 for the client message, IBM Plex Sans for everything else.
-- Desktop: message left, brief right. Phone: two tabs.
-- Every status has a word as well as a colour. Keyboard focus visible.
-- Avoid: gradients, glass effects, glowing dark themes, emoji, sparkle icons, all-caps labels, a big marketing hero, identical rounded cards with shadows, fade-in animations.
-- The first screen is the paste box itself, with one line saying what it does.
-- Plain button words: "Check this request", "Copy questions", "Save as PDF".
+## Design direction - Design B
+
+- Use the tagline "Build what they asked for, not what you guessed" with the second line in mint italics.
+- Charcoal background #0D1010, editor #1A201F, warm white #F6F5EE, mint accents and primary action #A2E6CF. Keep the fine flowing lines behind the editor subtle.
+- Use Source Serif 4 for the tagline and client message, IBM Plex Sans for controls and the brief.
+- Center the paste box above the brief. Start empty with "Try a sample" and a clearly labelled bakery sample brief. Keep the character count and "Check this request" visible.
+- Show Confirmed #BFE8B0, Unclear #FFE08A and Missing #FFC2C7 in three columns on desktop and stack them on phones. Always show the words. Highlight only sourced quotes.
+- Keep keyboard focus visible. Avoid gradients, glow, glass, emoji, all-caps labels, card shadows and fade-ins.
+- Use plain button text such as "Copy questions" and "Save as PDF".
 
 ## Code quality (judges will read the repository)
 - Keep logic in `lib/`, UI in `components/`, routes in `app/`. Small files and clear names.

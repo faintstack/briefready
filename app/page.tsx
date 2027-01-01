@@ -1,36 +1,53 @@
 import React from "react";
 import Workspace from "../components/Workspace";
-
-export default function Home() {
+function Lines() {
   return (
-    <main>
-      <header>
+    <svg
+      className="lines"
+      viewBox="0 0 1440 420"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      {Array.from({ length: 38 }, (_, i) => (
+        <path
+          key={i}
+          fill="none"
+          stroke="currentColor"
+          opacity={0.16 + i / 100}
+          d={`M-20 ${55 + i * 5} C 170 ${-50 + i * 10} 230 ${350 - i * 6} 470 320 S 910 420 1060 260 S 1300 ${-60 + i * 10} 1460 ${135 - i * 3}`}
+        />
+      ))}
+    </svg>
+  );
+}
+
+export default function Page() {
+  return (
+    <div className="page">
+      <div className="top">
         <div className="brand">
-          <svg
-            aria-hidden="true"
-            width="32"
-            height="32"
-            viewBox="0 0 32 32"
-            fill="none"
-          >
+          <svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true">
             <path
-              d="M4 2h17l7 7v21H4Z"
-              stroke="currentColor"
-              strokeWidth="2.3"
-              strokeLinejoin="round"
+              fill="currentColor"
+              d="M2 2h27l-6 6H2zm0 9h20l-6 6H2zm0 9h13l-6 6H2z"
             />
-            <path d="M20 2v8h8" stroke="currentColor" strokeWidth="2" />
-            <path d="M9 15h14M9 21h10" stroke="#1f4fd8" strokeWidth="3.5" />
           </svg>
           <h1>BriefReady</h1>
         </div>
-        <span className="sample">Demo: use made-up requests only.</span>
-      </header>
-      <p className="intro">
-        Turn a client message into a brief that shows what’s confirmed, unclear
-        and missing.
-      </p>
-      <Workspace />
-    </main>
+
+        <span>Demo: use made-up requests only.</span>
+      </div>
+      <Lines />
+      <main className="content">
+        <p className="tagline">
+          Build what they asked for, <em>not what you guessed</em>
+        </p>
+        <p className="intro">
+          Turn a client message into a brief and see what to ask before you
+          quote.
+        </p>
+        <Workspace />
+      </main>
+    </div>
   );
 }
