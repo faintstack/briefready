@@ -57,13 +57,13 @@ Later, only if asked: tap-to-answer question options, readiness meter, Hinglish.
 ## Design direction - Editorial workspace
 
 - Use the tagline "Build what they asked for, not what you guessed" with the second line in forest green italics.
-- Use ivory #FAF7EF, white paper #FFFEFA, ink #183829 and forest green actions #24543B. Pair the headline with the demo invitation on desktop and stack them on phones.
+- Use ivory #FFFDF6, white paper #FFFFFF, ink #183829 and forest green actions #006743. Centre the tagline above the demo invitation. Keep the envelope and highlighter clear of the text and controls.
 - Use Source Serif 4 for the tagline and client message, IBM Plex Sans for controls and the brief.
 - Keep the header links to Features, Demo and How it works. Give the large two-line tagline room to breathe, with one short explanation and one "Try the demo" link styled as a button.
 - Show the product through the saved sample. Match highlighted phrases to brief entries with numbered references and leave missing details unnumbered. Stack the two panes on phones.
 - Give three working features generous spacing and a small example from the app for each. Then show the existing interactive demo with compact, clearly separated Brief, Deliverables and Questions.
 - Show How it works in four steps — Paste, Check, Ask, Sign off. Close with a short invitation and a second "Try the demo" button. Both buttons scroll to the same editor.
-- Show Confirmed #BFE8B0, Unclear #FFE08A and Missing #FFC2C7 in three columns on desktop and stack them on phones. Always show the words. Highlight only sourced quotes.
+- Show Confirmed #99F2BB, Unclear #FFDC63 and Missing #FFB5C7 in three columns on desktop and stack them on phones. Always show the words. Highlight only sourced quotes.
 - Keep keyboard focus visible. Avoid gradients, glow, glass, emoji, all-caps labels, card shadows and fade-ins.
 - Use plain button text such as "Copy questions" and "Save as PDF".
 

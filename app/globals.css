@@ -1,6 +1,6 @@
 @import "tailwindcss";
 body {
-  background: #faf7ef;
+  background: #fffdf6;
   font-family: var(--sans), sans-serif;
 }
 button {
@@ -13,15 +13,15 @@ button:disabled {
   opacity: 0.65;
 }
 .Confirmed {
-  --color: #bfe8b0;
+  --color: #99f2bb;
   --tone: #245c34;
 }
 .Unclear {
-  --color: #ffe08a;
+  --color: #ffdc63;
   --tone: #81500b;
 }
 .Missing {
-  --color: #ffc2c7;
+  --color: #ffb5c7;
   --tone: #942f42;
 }
 mark {
@@ -58,12 +58,12 @@ mark {
   flex-wrap: wrap;
 }
 .page {
-  background: #faf7ef;
+  background: #fffdf6;
   color: #183829;
   min-height: 100svh;
   padding: 0 5% 72px;
   position: relative;
-  --accent: #24543b;
+  --accent: #006743;
   --rule: #d8d9cc;
   --soft: #576458;
 }
@@ -76,7 +76,7 @@ mark {
   justify-content: space-between;
 }
 .top {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: auto;
   height: 80px;
   border-bottom: 1px solid var(--rule);
@@ -121,7 +121,7 @@ mark {
 .editor {
   border: 1px solid #647b75;
   border-radius: 18px;
-  background: #fffefa;
+  background: #ffffff;
   padding: 0 30px;
 }
 .editor:focus-within {
@@ -322,7 +322,7 @@ mark {
   width: 100%;
   padding: 10px;
   min-height: 105px;
-  background: #fffefa;
+  background: #ffffff;
   border: 1px solid var(--accent);
   border-radius: 6px;
   color: #183829;
@@ -345,7 +345,7 @@ mark {
   max-width: 100%;
   height: 100dvh;
   max-height: 100dvh;
-  background: #faf7ef;
+  background: #fffdf6;
   color: #183829;
   border-left: 1px solid var(--rule);
   padding: 12px clamp(18px, 4vw, 36px) 44px;
@@ -400,7 +400,7 @@ mark {
   flex-wrap: wrap;
   padding: 14px 18px;
   margin-bottom: 24px;
-  background: #fffefa;
+  background: #ffffff;
   border-left: 3px solid var(--accent);
 }
 .readiness strong {
@@ -414,7 +414,7 @@ mark {
 .blocker select {
   display: block;
   min-height: 44px;
-  background: #fffefa;
+  background: #ffffff;
   color: #183829;
   border: 1px solid #647b75;
   border-radius: 8px;
@@ -453,13 +453,13 @@ mark {
 }
 .composer input {
   accent-color: var(--accent);
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
 }
 .composer p {
   white-space: pre-wrap;
-  background: #fffefa;
+  background: #ffffff;
   padding: 20px;
   border-radius: 10px;
 }
@@ -468,7 +468,7 @@ mark {
   width: 100%;
   min-height: 130px;
   padding: 16px;
-  background: #fffefa;
+  background: #ffffff;
   border: 1px solid #647b75;
   border-radius: 10px;
   margin: 10px 0;
@@ -543,26 +543,66 @@ mark {
   color: var(--accent);
 }
 .hero {
-  max-width: 1080px;
+  position: relative;
+  max-width: 1180px;
   margin: auto;
-  padding: clamp(68px, 7vw, 106px) 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
+  padding: clamp(56px, 6vw, 88px) 0 clamp(52px, 5vw, 76px);
+  text-align: center;
 }
 .heroAction {
-  max-width: 300px;
+  margin: 30px auto 0;
+  max-width: 50ch;
+  text-wrap: balance;
 }
-@media (max-width: 990px) {
-  .hero {
-    flex-direction: column;
-    text-align: center;
-    padding: 52px 0;
-    gap: 20px;
+.tagline span {
+  position: relative;
+  isolation: isolate;
+}
+.tagline span::before {
+  content: "";
+  position: absolute;
+  inset: 76% -3% 6%;
+  background: #ffdf68;
+  clip-path: polygon(1% 31%, 70% 0, 100% 14%, 98% 94%, 67% 75%, 0 100%);
+  z-index: -1;
+}
+.deskArt svg {
+  position: absolute;
+  width: 17%;
+  fill: none;
+  stroke: #163c2b;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2.3;
+  pointer-events: none;
+}
+.deskArt svg:where(:first-child) {
+  left: 1%;
+  top: 26%;
+}
+.deskArt svg:where(:last-child) {
+  right: 1%;
+  bottom: 18%;
+}
+@media (max-width: 850px) {
+  .deskArt svg {
+    width: 13%;
+    top: auto;
+    bottom: 11%;
   }
   .heroAction {
-    max-width: 440px;
+    max-width: 64%;
+  }
+}
+@media (max-width: 600px) {
+  .deskArt svg {
+    width: min(16%, 78px);
+    bottom: 77px;
+    transform: translateY(50%);
+  }
+  .heroAction {
+    max-width: 100%;
+    margin-top: 22px;
   }
 }
 .tryDemo {
@@ -579,7 +619,7 @@ mark {
   background: #103825;
 }
 .steps {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: auto;
   border-top: 1px solid var(--rule);
 }
@@ -744,22 +784,22 @@ mark {
 .bakery,
 .examples,
 .closing {
-  max-width: 1080px;
+  max-width: 1180px;
   margin-inline: auto;
 }
 .bakery {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1px solid #bcc6b6;
-  border-radius: 18px;
-  background: #f1f3e9;
+  border: 1px solid #c8dace;
+  border-radius: 24px;
+  background: white;
   overflow: hidden;
 }
 .bakery > div {
   padding: clamp(24px, 3vw, 44px);
 }
 .note {
-  background: #fffefa;
+  background: #ffffff;
   color: #101715;
 }
 .bakery h2 {
@@ -806,9 +846,9 @@ mark {
 }
 .note blockquote {
   white-space: pre-wrap;
-  margin-top: 24px;
+  margin-top: 28px;
   font:
-    clamp(18px, 1.55vw, 22px)/1.52 var(--serif),
+    clamp(18px, 1.55vw, 22px)/1.64 var(--serif),
     serif;
 }
 .note mark,
@@ -818,9 +858,10 @@ mark {
   color: #101715;
 }
 .summary > div {
-  margin-top: 18px;
-  padding-top: 15px;
-  border-top: 1px solid var(--rule);
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color) 30%, white);
 }
 .summary h3 {
   color: var(--tone, var(--soft));
@@ -872,7 +913,7 @@ mark {
   padding: 24px;
   position: relative;
   border-radius: 16px 0 16px 16px;
-  background: color-mix(in srgb, var(--color) 28%, #fffefa);
+  background: color-mix(in srgb, var(--color) 28%, #ffffff);
   clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
   display: flex;
   flex-direction: column;
@@ -901,7 +942,7 @@ mark {
     serif;
 }
 .snippet mark {
-  background: #bfe8b0;
+  background: #99f2bb;
 }
 .closing {
   text-align: center;
@@ -944,7 +985,7 @@ mark {
     border-top: 1px solid var(--rule);
   }
   .bakery > div {
-    padding: 22px;
+    padding: clamp(14px, 5vw, 24px);
   }
   .note h2,
   .summary h2 {
@@ -953,8 +994,11 @@ mark {
   .note blockquote {
     margin-top: 14px;
   }
+  .summary > div {
+    padding: 14px;
+  }
   .summary p {
-    grid-template-columns: 70px 1fr;
+    grid-template-columns: 65px 1fr;
   }
   .examples {
     gap: 44px;

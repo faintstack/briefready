@@ -1,5 +1,6 @@
 import React from "react";
 import Workspace from "../components/Workspace";
+import DeskArt from "../components/DeskArt";
 import { BakeryPreview, Examples } from "../components/Landing";
 
 export default function Page() {
@@ -24,13 +25,17 @@ export default function Page() {
       </header>
       <main>
         <div className="hero">
+          <DeskArt />
           <p className="tagline">
-            Build what they asked for, <em>not what you guessed</em>
+            Build what they asked for,{" "}
+            <em>
+              not what you <span>guessed</span>
+            </em>
           </p>
           <div className="heroAction">
             <p className="intro">
-              Turn a client message into a project brief. See what to ask before
-              you quote.
+              Turn a client message into a clear brief and questions to ask
+              before you quote.
             </p>
             <a className="tryDemo" href="#demo">
               Try the demo <span aria-hidden="true">↓</span>
