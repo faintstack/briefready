@@ -27,6 +27,8 @@ export const draftSchema = z.object({
       vagueWords: z.array(z.string()),
       unavailable: z.boolean(),
       sample: z.boolean(),
+      tone: z.enum(["Email", "WhatsApp"]).optional(),
+      excluded: z.array(z.string()).optional(),
     })
     .nullable(),
 });

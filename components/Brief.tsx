@@ -1,39 +1,21 @@
+import Copy from "./Copy";
+import Composer from "./Composer";
+import type { Tone } from "../lib/compose";
 import SourceDrawer from "./SourceDrawer";
 import { readiness, unresolved } from "../lib/brief";
 import React, { useState } from "react";
 import { editPoint, outputs, sections, title, type Item } from "../lib/draft";
 
-function Copy({ label, text }: { label: string; text: string }) {
-  const [status, setStatus] = useState("");
-  return (
-    <div>
-      <button
-        disabled={!text}
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(text);
-            setStatus("Copied");
-          } catch {
-            setStatus(
-              "Clipboard unavailable. Select and copy the text manually.",
-            );
-          }
-        }}
-        onBlur={() => setStatus("")}
-      >
-        {label}
-      </button>{" "}
-      <small aria-live="polite">{status}</small>
-    </div>
-  );
-}
-
 export default function Brief({
+  preferences,
+  onCompose,
   message,
   saved,
   items,
   update,
 }: {
+  preferences?: { tone?: Tone; excluded?: string[] };
+  onCompose: (tone: Tone, excluded: string[]) => void;
   message: string;
   saved: boolean;
   items: Item[];
@@ -203,18 +185,12 @@ export default function Brief({
             </section>
           )}
           {questions.length > 0 && (
-            <section className="followup">
-              <h3>Questions for the client</h3>
-              <ol className="list-decimal pl-5">
-                {questions.map((q) => (
-                  <li key={q}>{q}</li>
-                ))}
-              </ol>
-              <Copy
-                label="Copy questions"
-                text={questions.map((q, i) => i + 1 + ". " + q).join("\n")}
-              />
-            </section>
+            <Composer
+              questions={questions}
+              tone={preferences?.tone}
+              excluded={preferences?.excluded}
+              change={onCompose}
+            />
           )}
         </>
       )}

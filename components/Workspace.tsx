@@ -177,6 +177,11 @@ export default function Workspace() {
               </Link>
             )}
             <Brief
+              preferences={analysis ?? undefined}
+              onCompose={(tone, excluded) => {
+                if (analysis)
+                  save({ ...draft, result: { ...analysis, tone, excluded } });
+              }}
               message={message || sample}
               saved={!analysis || analysis.sample}
               key={analysis ? "draft" : "preview"}

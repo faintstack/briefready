@@ -13,3 +13,4 @@
 - Step 3 adds a source drawer for each point. Browser checks passed for a matching quote, a missing budget without highlights and the made-up quote demo. Original readings are retained on new edits. All 26 tests passed.
 - Feature 4 shows readiness, blocker counts and reasons. Changing tags updates question priority and persists in the tab. Verified both readiness states and reload in the browser. All 29 tests passed.
 - Feature 5 adds /signoff for the active tab, verified client quotes, pending categories, acceptance criteria and a print stylesheet for Save as PDF. Checked the bakery sign-off in the browser. All 31 tests passed.
+- Feature 6 adds Email and WhatsApp previews. Unchecking questions changes the copied message without altering blockers. Tone and exclusions stay in the tab draft.
