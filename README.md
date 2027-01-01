@@ -1,10 +1,14 @@
 # BriefReady
 
-Vague client messages make freelance work hard to quote. BriefReady is at the setup stage. The home page describes the goal. Analysis is still pending.
+Vague client messages make freelance work hard to quote. BriefReady shows a marked-up sample beside a project brief. On phones, switch between the two tabs.
 
 ```text
-Browser → Next.js App Router → BriefReady home page
+Sample message → first matching quotes → highlights and sample brief
 ```
+
+Edit or paste up to 4,000 characters. Changing the message clears the sample findings. Choose **Restore sample** and **Check this request** to bring them back. Custom analysis and draft saving are pending.
+
+[Desktop screenshot](docs/1360.png) · [Phone screenshot](docs/390.png)
 
 ## Run locally
 
@@ -14,6 +18,6 @@ No environment variables are required yet. For future server-side analysis, `.en
 
 ## Checks
 
-Run `npm run typecheck`, `npm run lint` and `npm test`. The home page smoke test passed (1/1). There are no analysis results yet.
+Run `npm run typecheck`, `npm run lint` and `npm test`. Three page and sample tests passed. There are no analysis results yet.
 
 AI tools helped build this project.
