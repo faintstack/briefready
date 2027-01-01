@@ -171,6 +171,8 @@ export default function Workspace() {
               </p>
             )}
             <Brief
+              message={message || sample}
+              saved={!analysis || analysis.sample}
               key={analysis ? "draft" : "preview"}
               items={analysis?.points ?? example}
               update={

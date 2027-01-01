@@ -10,3 +10,4 @@
 - Chrome added an unexpected body attribute absent from server HTML. Suppressed hydration warnings on the body only. A fresh Chrome load showed no Next.js issue indicator and Try a sample worked.
 - Step 1D added point editing and removal, source highlights, explicit approval, a deliverables checklist and copy buttons for the brief, deliverables and questions. The current message and saved changes persist in sessionStorage in the same tab. Verified the sample edit, approval, removal, reload and copy flow in the browser. All 24 tests passed.
 - Step 2 labels the saved bakery brief and uses it when analysis is unavailable for the exact sample. Custom messages keep their own checklist fallback.
+- Step 3 adds a source drawer for each point. Browser checks passed for a matching quote, a missing budget without highlights and the made-up quote demo. Original readings are retained on new edits. All 26 tests passed.

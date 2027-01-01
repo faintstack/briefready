@@ -67,3 +67,22 @@ test("only the exact bakery sample uses saved points during an outage", () => {
     checkedDraft(sample, { ...fallback, unavailable: false }).result?.sample,
   ).toBe(false);
 });
+test("repeated edits retain the first reading and quote after draft restoration", () => {
+  const point = example[0];
+  const edited = editPoint(editPoint(point, "First edit"), "Second edit");
+  const restored = draftSchema.parse({
+    message: sample,
+    show: true,
+    result: {
+      sample: true,
+      points: [edited],
+      vagueWords: [],
+      unavailable: false,
+    },
+  });
+  expect(restored.result?.points[0]).toMatchObject({
+    originalReading: point.reading,
+    quote: point.quote,
+    reading: "Second edit",
+  });
+});

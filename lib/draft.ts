@@ -1,4 +1,4 @@
-﻿import { z } from "zod";
+import { z } from "zod";
 import { questions, type Point } from "./brief";
 import { groups, sample } from "./sample";
 import { vagueWords } from "./source";
@@ -14,8 +14,9 @@ const point = z.object({
   why: z.string(),
   approved: z.boolean(),
   edited: z.boolean().optional(),
+  originalReading: z.string().optional(),
 });
-export type Item = Point & { edited?: boolean };
+export type Item = Point & { edited?: boolean; originalReading?: string };
 export const draftSchema = z.object({
   message: z.string().max(4000),
   show: z.boolean(),
@@ -71,7 +72,13 @@ export const example: Item[] = groups.flatMap((group) =>
   }),
 );
 export function editPoint(item: Item, reading: string): Item {
-  return { ...item, reading: reading.trim(), edited: true, approved: false };
+  return {
+    ...item,
+    originalReading: item.edited ? item.originalReading : item.reading,
+    reading: reading.trim(),
+    edited: true,
+    approved: false,
+  };
 }
 export function title(value: string) {
   return value.charAt(0).toUpperCase() + value.slice(1);

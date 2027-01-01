@@ -1,4 +1,5 @@
-﻿import React, { useState } from "react";
+import SourceDrawer from "./SourceDrawer";
+import React, { useState } from "react";
 import { editPoint, outputs, sections, title, type Item } from "../lib/draft";
 
 function Copy({ label, text }: { label: string; text: string }) {
@@ -27,12 +28,17 @@ function Copy({ label, text }: { label: string; text: string }) {
 }
 
 export default function Brief({
+  message,
+  saved,
   items,
   update,
 }: {
+  message: string;
+  saved: boolean;
   items: Item[];
   update?: (items: Item[]) => void;
 }) {
+  const [source, setSource] = useState<Item | null>(null);
   const [editing, setEditing] = useState<Item | null>(null);
   const [value, setValue] = useState("");
   const { brief, deliverables, questions } = outputs(items);
@@ -42,6 +48,14 @@ export default function Brief({
   }
   return (
     <div className="brief">
+      {source && (
+        <SourceDrawer
+          message={message}
+          item={source}
+          saved={saved}
+          close={() => setSource(null)}
+        />
+      )}
       <div className="grid">
         {sections(items).map(({ status, points }) => (
           <section key={status} className={status}>
@@ -73,6 +87,12 @@ export default function Brief({
                 ) : (
                   <>
                     <div>{p.reading}</div>
+                    <button
+                      aria-label={"Source check for " + p.category}
+                      onClick={() => setSource(p)}
+                    >
+                      Source check
+                    </button>
                     {p.edited && <small>Edited by you</small>}
                     {p.flag === "check_original" && p.edited && (
                       <small>Check original</small>
