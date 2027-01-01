@@ -24,6 +24,9 @@ export default function Workspace() {
     : sampleGroups;
   async function check() {
     setBusy(true);
+    setShow(false);
+    setBrief(true);
+    requestAnimationFrame(() => result.current?.focus());
     setError("");
     try {
       const response = await fetch("/api/analyse", {
@@ -38,8 +41,6 @@ export default function Workspace() {
       }
       setAnalysis(data);
       setShow(true);
-      setBrief(true);
-      requestAnimationFrame(() => result.current?.focus());
     } catch {
       setError("Could not reach BriefReady. Try again.");
     } finally {
@@ -133,13 +134,13 @@ export default function Workspace() {
             </div>
           </div>
           <div className="actions">
-            <span role="status">{busy ? "Checking?" : error}</span>
             <button
               className="primary"
               disabled={busy || !message.trim()}
               onClick={check}
             >
-              Check this request <span aria-hidden="true">→</span>
+              {busy ? "Checking request..." : "Check this request"}{" "}
+              <span aria-hidden="true">→</span>
             </button>
           </div>
         </section>
@@ -178,7 +179,11 @@ export default function Workspace() {
               </div>
             ))
           ) : (
-            <p className="empty">Check the message to see its brief.</p>
+            <p className="empty" role="status">
+              {busy
+                ? "Preparing your brief. This can take a minute or longer."
+                : error || "Check the message to see its brief."}
+            </p>
           )}
           {show && analysis && (
             <>
