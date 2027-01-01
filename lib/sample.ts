@@ -1,3 +1,5 @@
+import { findQuote } from "./source";
+
 export const sample = `Hi there,
 
 We're opening a small bakery and need a website with three pages: Home, Menu and Contact.
@@ -54,9 +56,10 @@ export function sampleParts() {
   const parts: { text: string; status?: string }[] = [];
   let cursor = 0;
   const marks = groups.flatMap(({ status, points }) =>
-    points.flatMap(({ quote }) =>
-      quote ? [{ quote, status, start: sample.indexOf(quote) }] : [],
-    ),
+    points.flatMap(({ quote }) => {
+      const match = findQuote(sample, quote);
+      return match ? [{ ...match, status }] : [];
+    }),
   );
   for (const { quote, status, start } of marks.sort(
     (a, b) => a.start - b.start,

@@ -1,0 +1,44 @@
+[
+  {
+    "category": "pages",
+    "blocker": "price",
+    "why": "Page count affects design and build time.",
+    "question": "Which pages do you need?"
+  },
+  {
+    "category": "features",
+    "blocker": "price",
+    "why": "Interactive features can change the estimate.",
+    "question": "What should visitors be able to do on the site?"
+  },
+  {
+    "category": "content",
+    "blocker": "deadline",
+    "why": "Missing copy or images can delay launch.",
+    "question": "When will the final text and images be available?"
+  },
+  {
+    "category": "deadline",
+    "blocker": "deadline",
+    "why": "A target date helps plan the work.",
+    "question": "What date should the site go live?"
+  },
+  {
+    "category": "responsibilities",
+    "blocker": "deadline",
+    "why": "Unassigned reviews can delay approval.",
+    "question": "Who will provide materials and approve the work?"
+  },
+  {
+    "category": "definition of done",
+    "blocker": "can_wait",
+    "why": "Clear acceptance criteria prevent extra revisions.",
+    "question": "What needs to be true for you to sign off?"
+  },
+  {
+    "category": "budget",
+    "blocker": "price",
+    "why": "The budget helps narrow the scope.",
+    "question": "What budget range do you have in mind?"
+  }
+]

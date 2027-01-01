@@ -18,6 +18,6 @@ No environment variables are required yet. For future server-side analysis, `.en
 
 ## Checks
 
-Run `npm run typecheck`, `npm run lint` and `npm test`. Three page and sample tests passed. There are no analysis results yet.
+Run `npm run typecheck`, `npm run lint` and `npm test`. All 16 tests passed across the sample page, quote matching, vague words, checklist gaps and question ordering. Live analysis has not been evaluated.
 
 AI tools helped build this project.
