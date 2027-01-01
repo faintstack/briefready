@@ -52,12 +52,18 @@ export const groups = [
   },
 ] as const;
 
-export function sampleParts() {
+export function sampleParts(
+  message = sample,
+  sections: readonly {
+    status: string;
+    points: readonly { quote: string | null }[];
+  }[] = groups,
+) {
   const parts: { text: string; status?: string }[] = [];
   let cursor = 0;
-  const marks = groups.flatMap(({ status, points }) =>
+  const marks = sections.flatMap(({ status, points }) =>
     points.flatMap(({ quote }) => {
-      const match = findQuote(sample, quote);
+      const match = findQuote(message, quote);
       return match ? [{ ...match, status }] : [];
     }),
   );
@@ -65,8 +71,8 @@ export function sampleParts() {
     (a, b) => a.start - b.start,
   )) {
     if (start < cursor) continue;
-    parts.push({ text: sample.slice(cursor, start) }, { text: quote, status });
+    parts.push({ text: message.slice(cursor, start) }, { text: quote, status });
     cursor = start + quote.length;
   }
-  return [...parts, { text: sample.slice(cursor) }];
+  return [...parts, { text: message.slice(cursor) }];
 }

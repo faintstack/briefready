@@ -24,7 +24,7 @@ export default function Home() {
           </svg>
           <h1>BriefReady</h1>
         </div>
-        <span className="sample">Sample mode</span>
+        <span className="sample">Demo: use made-up requests only.</span>
       </header>
       <p className="intro">
         Turn a client message into a brief that shows what’s confirmed, unclear

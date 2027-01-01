@@ -1,7 +1,8 @@
 "use client";
 
+import type { Analysis } from "../lib/analyse";
 import React, { useRef, useState } from "react";
-import { sample, sampleParts, groups } from "../lib/sample";
+import { sample, sampleParts, groups as sampleGroups } from "../lib/sample";
 
 export default function Workspace() {
   const [message, setMessage] = useState(sample);
@@ -9,7 +10,43 @@ export default function Workspace() {
   const [brief, setBrief] = useState(false);
   const input = useRef<HTMLTextAreaElement>(null);
   const result = useRef<HTMLElement>(null);
-  const canCheck = message === sample;
+
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const groups = analysis
+    ? sampleGroups.map(({ status }) => ({
+        status,
+        points: analysis.points.filter(
+          (p) => p.status === status.toLowerCase(),
+        ),
+      }))
+    : sampleGroups;
+  async function check() {
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/analyse", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data.error);
+        return;
+      }
+      setAnalysis(data);
+      setShow(true);
+      setBrief(true);
+      requestAnimationFrame(() => result.current?.focus());
+    } catch {
+      setError("Could not reach BriefReady. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function edit() {
     input.current?.focus();
     input.current?.select();
@@ -37,9 +74,11 @@ export default function Workspace() {
               </button>
             ) : (
               <button
+                disabled={busy}
                 className="link"
                 onClick={() => {
                   setMessage(sample);
+                  setError("");
                   input.current?.focus();
                 }}
               >
@@ -51,7 +90,7 @@ export default function Workspace() {
             <div className="editor">
               {show && (
                 <div className="letter preview" aria-hidden="true">
-                  {sampleParts().map(({ text, status }, i) =>
+                  {sampleParts(message, groups).map(({ text, status }, i) =>
                     status ? (
                       <mark key={i} className={status}>
                         {text}
@@ -64,6 +103,7 @@ export default function Workspace() {
               )}
               <textarea
                 ref={input}
+                readOnly={busy}
                 className="letter"
                 aria-label="Paste client message"
                 placeholder="Paste your client’s message here…"
@@ -72,6 +112,8 @@ export default function Workspace() {
                 onChange={(e) => {
                   setMessage(e.target.value);
                   setShow(false);
+                  setError("");
+                  setAnalysis(null);
                 }}
               />
             </div>
@@ -91,19 +133,11 @@ export default function Workspace() {
             </div>
           </div>
           <div className="actions">
-            <span role="status">
-              {canCheck
-                ? "Only the sample can be checked."
-                : "Restore the sample to see its brief."}
-            </span>
+            <span role="status">{busy ? "Checking?" : error}</span>
             <button
               className="primary"
-              disabled={!canCheck}
-              onClick={() => {
-                setShow(true);
-                setBrief(true);
-                requestAnimationFrame(() => result.current?.focus());
-              }}
+              disabled={busy || !message.trim()}
+              onClick={check}
             >
               Check this request <span aria-hidden="true">→</span>
             </button>
@@ -117,8 +151,14 @@ export default function Workspace() {
         >
           <div className="heading">
             <h2>Project brief</h2>
-            {show && <span>Sample result</span>}
+            {show && !analysis && <span>Sample result</span>}
           </div>
+          {show && analysis?.unavailable && (
+            <p role="status">
+              AI is unavailable. Check the original message before using this
+              brief.
+            </p>
+          )}
           {show ? (
             groups.map(({ status, points }) => (
               <div className="group" key={status}>
@@ -126,9 +166,11 @@ export default function Workspace() {
                   <span className={status}>{status}</span> {points.length}
                 </h3>
                 <dl>
-                  {points.map(({ category, reading }) => (
-                    <div key={category}>
-                      <dt>{category}</dt>
+                  {points.map(({ category, reading }, index) => (
+                    <div key={index}>
+                      <dt>
+                        {category.charAt(0).toUpperCase() + category.slice(1)}
+                      </dt>
                       <dd>{reading}</dd>
                     </div>
                   ))}
@@ -136,7 +178,24 @@ export default function Workspace() {
               </div>
             ))
           ) : (
-            <p className="empty">Check the sample message to see its brief.</p>
+            <p className="empty">Check the message to see its brief.</p>
+          )}
+          {show && analysis && (
+            <>
+              {analysis.vagueWords.length > 0 && (
+                <p>Vague wording: {analysis.vagueWords.join(", ")}</p>
+              )}
+              {analysis.questions.length > 0 && (
+                <div className="group">
+                  <h3>Questions for the client</h3>
+                  <ol className="list-decimal pl-5">
+                    {analysis.questions.map((q) => (
+                      <li key={q}>{q}</li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </>
           )}
         </section>
       </div>
