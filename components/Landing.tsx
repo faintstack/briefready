@@ -2,29 +2,39 @@
 import { groups, sampleParts } from "../lib/sample";
 
 export function BakeryPreview() {
+  const parts = sampleParts();
+  const quotes = parts.filter((part) => part.status).map((part) => part.text);
+  function reference(quote: string) {
+    return (
+      <sup aria-label={`Source ${quotes.indexOf(quote) + 1}`}>
+        {quotes.indexOf(quote) + 1}
+      </sup>
+    );
+  }
   return (
     <section className="bakery" aria-label="Bakery website sample">
       <div className="note">
         <h2>
           <svg
-            width="32"
-            height="32"
-            viewBox="0 0 32 32"
-            fill="none"
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
             stroke="currentColor"
             strokeWidth="1.6"
-            strokeLinecap="round"
+            fill="none"
             aria-hidden="true"
           >
-            <path d="M3 21C0 10 18 3 27 12Q32 18 27 23Q16 28 5 23Z M9 11q4 2 4 6M15 9q4 2 4 6M21 9q4 2 4 5" />
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <path d="m3 6 9 7 9-7" />
           </svg>
-          Bakery website <small>Sample message</small>
+          Client message <small>Sample request</small>
         </h2>
         <blockquote>
-          {sampleParts().map(({ text, status }, i) =>
+          {parts.map(({ text, status }, i) =>
             status ? (
               <mark key={i} className={status}>
                 {text}
+                {reference(text)}
               </mark>
             ) : (
               text
@@ -33,14 +43,35 @@ export function BakeryPreview() {
         </blockquote>
       </div>
       <div className="summary">
-        <h2>Project brief</h2>
+        <h2>
+          <svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M4 2h11l5 5v15H4Z M14 2v6h6M8 12h8M8 16h6" />
+          </svg>
+          Project brief
+        </h2>
         {groups.map(({ status, points }) => (
           <div key={status} className={status}>
             <h3>{status}</h3>
             {points.map((p) => (
               <p key={p.category}>
                 <strong>{p.category}</strong>
-                {p.quote ?? "To be confirmed"}
+                <span>
+                  {p.quote ? (
+                    <>
+                      {reference(p.quote)} {p.quote}
+                    </>
+                  ) : (
+                    "To be confirmed"
+                  )}
+                </span>
               </p>
             ))}
           </div>

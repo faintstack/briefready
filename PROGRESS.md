@@ -18,3 +18,4 @@
 - Updated evidence handling across the brief, clipboard, deliverables and sign-off. Negated statements stay unclear, partial words fail matching, edits need approval and unavailable checklist results show Not checked. Added regression tests and refreshed the README screenshot.
 - Updated the one-page layout and design spec. Header links and Try the demo scroll to the correct sections. Checked the saved sample at 320px, 390px and 1360px. The question preview stacks below its controls on phones.
 - Polished the landing page with a marked-up bakery sample beside its brief, three feature examples and a closing demo link. Verified both demo links and checked widths of 320, 390 and 1360 pixels.
+- Switched to ivory and forest green. The preview pairs highlighted client quotes with numbered brief entries. Checked the responsive layout at 320, 390, 1000 and 1360 pixels.

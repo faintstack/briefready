@@ -1,26 +1,6 @@
 import React from "react";
 import Workspace from "../components/Workspace";
 import { BakeryPreview, Examples } from "../components/Landing";
-function Lines() {
-  return (
-    <svg
-      className="lines"
-      viewBox="0 0 1440 420"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      {Array.from({ length: 38 }, (_, i) => (
-        <path
-          key={i}
-          fill="none"
-          stroke="currentColor"
-          opacity={0.16 + i / 100}
-          d={`M-20 ${55 + i * 5} C 180 ${-50 + i * 10} 260 ${440 - i * 6} 480 465 M960 465 C 1190 ${260 + i * 6} 1260 ${-60 + i * 10} 1460 ${135 - i * 3}`}
-        />
-      ))}
-    </svg>
-  );
-}
 
 export default function Page() {
   return (
@@ -44,16 +24,18 @@ export default function Page() {
       </header>
       <main>
         <div className="hero">
-          <Lines />
           <p className="tagline">
             Build what they asked for, <em>not what you guessed</em>
           </p>
-          <p className="intro">
-            See what’s agreed and what to ask before you quote.
-          </p>
-          <a className="tryDemo" href="#demo">
-            Try the demo <span aria-hidden="true">↓</span>
-          </a>
+          <div className="heroAction">
+            <p className="intro">
+              Turn a client message into a project brief. See what to ask before
+              you quote.
+            </p>
+            <a className="tryDemo" href="#demo">
+              Try the demo <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
         <BakeryPreview />
         <Examples />

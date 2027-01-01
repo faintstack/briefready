@@ -1,6 +1,6 @@
 @import "tailwindcss";
 body {
-  background: #0d1010;
+  background: #faf7ef;
   font-family: var(--sans), sans-serif;
 }
 button {
@@ -14,12 +14,15 @@ button:disabled {
 }
 .Confirmed {
   --color: #bfe8b0;
+  --tone: #245c34;
 }
 .Unclear {
   --color: #ffe08a;
+  --tone: #81500b;
 }
 .Missing {
   --color: #ffc2c7;
+  --tone: #942f42;
 }
 mark {
   background: var(--color);
@@ -55,14 +58,14 @@ mark {
   flex-wrap: wrap;
 }
 .page {
-  background: #0d1010;
-  color: #f6f5ee;
+  background: #faf7ef;
+  color: #183829;
   min-height: 100svh;
   padding: 0 5% 72px;
   position: relative;
-  --mint: #a2e6cf;
-  --rule: #343c3b;
-  --soft: #aeb9b6;
+  --accent: #24543b;
+  --rule: #d8d9cc;
+  --soft: #576458;
 }
 .top,
 .row,
@@ -73,13 +76,15 @@ mark {
   justify-content: space-between;
 }
 .top {
-  max-width: 1150px;
+  max-width: 1080px;
   margin: auto;
   height: 80px;
-  border-bottom: 1px solid #252c2b;
+  border-bottom: 1px solid var(--rule);
 }
 .top h1 {
-  font-size: 23px;
+  font:
+    600 26px/1 var(--serif),
+    serif;
   letter-spacing: -1px;
 }
 .brand {
@@ -88,50 +93,39 @@ mark {
 .top svg,
 .row button,
 .tagline em {
-  color: var(--mint);
+  color: var(--accent);
 }
 
-.lines {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  color: #538f80;
-  pointer-events: none;
-}
 .content {
   max-width: 900px;
   position: relative;
   margin: 48px auto 0;
 }
 .tagline {
-  text-align: center;
   font:
-    400 clamp(44px, 5.1vw, 76px)/1.09 var(--serif),
+    400 clamp(44px, 4.55vw, 64px)/1.09 var(--serif),
     Georgia,
     serif;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
 }
 .tagline em {
   display: block;
   font-style: italic;
 }
 .intro {
-  text-align: center;
-  color: #c1cac8;
-  margin: 22px auto 30px;
+  color: #46584a;
+  margin: 0 auto 22px;
   font-size: 18px;
   line-height: 1.5;
 }
 .editor {
   border: 1px solid #647b75;
   border-radius: 18px;
-  background: #1a201f;
+  background: #fffefa;
   padding: 0 30px;
 }
 .editor:focus-within {
-  border-color: var(--mint);
+  border-color: var(--accent);
 }
 .row {
   min-height: 64px;
@@ -163,16 +157,16 @@ mark {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   resize: vertical;
-  caret-color: var(--mint);
+  caret-color: var(--accent);
 }
 .letter::placeholder {
-  color: #9ca8a5;
+  color: #576458;
 }
 .letter mark {
   color: #131918;
 }
 .page :focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .page textarea:focus-visible {
@@ -188,8 +182,8 @@ mark {
   font-variant-numeric: tabular-nums;
 }
 .row .action {
-  background: var(--mint);
-  color: #101715;
+  background: var(--accent);
+  color: #fff;
   padding: 0 12px;
   border-radius: 9px;
 }
@@ -215,7 +209,7 @@ mark {
   padding-top: 18px;
 }
 .grid h3 {
-  color: var(--color);
+  color: var(--tone, var(--soft));
   font-size: 17px;
   font-weight: 600;
   gap: 8px;
@@ -232,13 +226,13 @@ mark {
   font-weight: 400;
 }
 .grid p {
-  color: #bcc6c3;
+  color: #576458;
   margin-top: 16px;
   line-height: 1.5;
 }
 .grid strong {
   display: block;
-  color: #f6f5ee;
+  color: #183829;
   font-weight: 500;
   margin-bottom: 2px;
 }
@@ -261,7 +255,7 @@ mark {
 
   .intro {
     font-size: 16px;
-    margin: 12px auto 24px;
+    margin: 0 auto 20px;
     max-width: 355px;
   }
 
@@ -299,7 +293,7 @@ mark {
   }
 }
 .brief button {
-  color: var(--mint);
+  color: var(--accent);
   font-size: 15px;
   margin-right: 16px;
 }
@@ -308,7 +302,7 @@ mark {
 }
 .point {
   margin-top: 12px;
-  color: #c5cfcc;
+  color: #576458;
   overflow-wrap: anywhere;
 }
 .point small,
@@ -322,26 +316,26 @@ mark {
   padding: 6px 0;
 }
 .point input {
-  accent-color: var(--mint);
+  accent-color: var(--accent);
 }
 .point textarea {
   width: 100%;
   padding: 10px;
   min-height: 105px;
-  background: #1a201f;
-  border: 1px solid var(--mint);
+  background: #fffefa;
+  border: 1px solid var(--accent);
   border-radius: 6px;
-  color: white;
+  color: #183829;
 }
 .brief .followup p {
   margin-bottom: 10px;
 }
 .brief .followup span {
-  color: var(--mint);
+  color: var(--accent);
 }
 .vague {
   margin-bottom: 20px;
-  color: #ffe08a;
+  color: #81500b;
 }
 .sourceDrawer {
   position: fixed;
@@ -351,8 +345,8 @@ mark {
   max-width: 100%;
   height: 100dvh;
   max-height: 100dvh;
-  background: #151c1b;
-  color: #f6f5ee;
+  background: #faf7ef;
+  color: #183829;
   border-left: 1px solid var(--rule);
   padding: 12px clamp(18px, 4vw, 36px) 44px;
   overflow-wrap: anywhere;
@@ -387,15 +381,15 @@ mark {
   margin: 14px 0 4px;
 }
 .sourceDrawer .found {
-  color: #bfe8b0;
+  color: #245c34;
 }
 .sourceDrawer .absent {
-  color: #ffc2c7;
+  color: #942f42;
 }
 .sourceDrawer .demoQuote {
   margin-top: 24px;
   padding: 0 14px;
-  border: 1px solid var(--mint);
+  border: 1px solid var(--accent);
   border-radius: 8px;
 }
 .readiness {
@@ -406,11 +400,11 @@ mark {
   flex-wrap: wrap;
   padding: 14px 18px;
   margin-bottom: 24px;
-  background: #1a201f;
-  border-left: 3px solid var(--mint);
+  background: #fffefa;
+  border-left: 3px solid var(--accent);
 }
 .readiness strong {
-  color: var(--color);
+  color: var(--tone, var(--soft));
   font-size: 18px;
 }
 .readiness span {
@@ -420,8 +414,8 @@ mark {
 .blocker select {
   display: block;
   min-height: 44px;
-  background: #1a201f;
-  color: #f6f5ee;
+  background: #fffefa;
+  color: #183829;
   border: 1px solid #647b75;
   border-radius: 8px;
   padding: 0 5px;
@@ -435,7 +429,7 @@ mark {
 }
 .signoffLink {
   display: inline-block;
-  color: var(--mint);
+  color: var(--accent);
   margin: 0 0 18px;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -447,8 +441,8 @@ mark {
   margin-bottom: 12px;
 }
 .composer button[aria-pressed="true"] {
-  background: var(--mint);
-  color: #101715;
+  background: var(--accent);
+  color: #fff;
 }
 .composer label {
   display: flex;
@@ -458,14 +452,14 @@ mark {
   cursor: pointer;
 }
 .composer input {
-  accent-color: var(--mint);
+  accent-color: var(--accent);
   width: 16px;
   height: 16px;
   flex-shrink: 0;
 }
 .composer p {
   white-space: pre-wrap;
-  background: #1a201f;
+  background: #fffefa;
   padding: 20px;
   border-radius: 10px;
 }
@@ -474,7 +468,7 @@ mark {
   width: 100%;
   min-height: 130px;
   padding: 16px;
-  background: #1a201f;
+  background: #fffefa;
   border: 1px solid #647b75;
   border-radius: 10px;
   margin: 10px 0;
@@ -482,8 +476,8 @@ mark {
 .reply > button {
   padding: 0 16px;
   border-radius: 8px;
-  background: var(--mint);
-  color: #101715;
+  background: var(--accent);
+  color: #fff;
 }
 .reply summary,
 .reply label {
@@ -493,17 +487,17 @@ mark {
 }
 .reply summary,
 .proposal button {
-  color: var(--mint);
+  color: var(--accent);
 }
 .reply input {
-  accent-color: var(--mint);
+  accent-color: var(--accent);
 }
 .reply h4 {
   font-size: 18px;
   border-top: 1px solid var(--rule);
   padding-top: 18px;
   margin: 24px 0 10px;
-  color: var(--mint);
+  color: var(--accent);
 }
 .proposal {
   margin: 18px 0;
@@ -512,7 +506,7 @@ mark {
   font:
     19px var(--serif),
     serif;
-  color: #f6f5ee;
+  color: #183829;
 }
 .comparison {
   display: grid;
@@ -529,7 +523,7 @@ mark {
 }
 .clientQuote {
   white-space: pre-wrap;
-  color: #f6f5ee;
+  color: #183829;
   font-family: var(--serif), serif;
   font-size: 18px;
   margin-bottom: 6px;
@@ -542,24 +536,34 @@ mark {
   display: flex;
   align-items: center;
   min-height: 44px;
-  color: #c1cac8;
+  color: #46584a;
   font-weight: 500;
 }
 .top a:hover {
-  color: var(--mint);
+  color: var(--accent);
 }
 .hero {
-  position: relative;
-  text-align: center;
-  padding: clamp(56px, 5.7vw, 86px) 0 clamp(52px, 4.8vw, 76px);
-  margin: 0 calc(-100% / 18);
-  overflow: hidden;
+  max-width: 1080px;
+  margin: auto;
+  padding: clamp(68px, 7vw, 106px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
 }
-
-.hero .tagline,
-.hero .intro,
-.tryDemo {
-  position: relative;
+.heroAction {
+  max-width: 300px;
+}
+@media (max-width: 990px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 52px 0;
+    gap: 20px;
+  }
+  .heroAction {
+    max-width: 440px;
+  }
 }
 .tryDemo {
   display: inline-flex;
@@ -567,12 +571,12 @@ mark {
   gap: 18px;
   padding: 14px 26px;
   border-radius: 100px;
-  background: var(--mint);
-  color: #101715;
+  background: var(--accent);
+  color: #fff;
   font-weight: 600;
 }
 .tryDemo:hover {
-  background: #bfe8b0;
+  background: #103825;
 }
 .steps {
   max-width: 1080px;
@@ -599,7 +603,7 @@ mark {
   gap: 7px;
 }
 .demoTitle svg {
-  color: var(--mint);
+  color: var(--accent);
   flex-shrink: 0;
 }
 .demoTitle h2,
@@ -630,7 +634,7 @@ mark {
 .steps h3::before {
   content: counter(steps, decimal-leading-zero);
   font-size: 14px;
-  color: var(--mint);
+  color: var(--accent);
   margin-right: 12px;
 }
 .composer {
@@ -652,27 +656,12 @@ mark {
   font-size: 23px;
   font-weight: 500;
 }
-@media (max-width: 1100px) {
-  .lines {
-    opacity: 0.45;
-  }
-}
 @media (max-width: 850px) {
   .steps ol {
     grid-template-columns: 1fr 1fr;
   }
 }
 @media (max-width: 700px) {
-  .hero {
-    padding: 42px 0;
-  }
-  .hero .intro {
-    padding: 0 5%;
-  }
-  .hero .lines {
-    height: 44%;
-    opacity: 0.65;
-  }
   .composer {
     grid-template-columns: 1fr;
   }
@@ -743,7 +732,7 @@ mark {
   }
 }
 .steps h3 {
-  color: #f6f5ee;
+  color: #183829;
   font-size: 19px;
   font-weight: 600;
 }
@@ -760,17 +749,17 @@ mark {
 }
 .bakery {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  border: 1px solid #647b75;
-  border-radius: 22px;
-  background: #1a201f;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #bcc6b6;
+  border-radius: 18px;
+  background: #f1f3e9;
   overflow: hidden;
 }
 .bakery > div {
   padding: clamp(24px, 3vw, 44px);
 }
 .note {
-  background: #f6f5ee;
+  background: #fffefa;
   color: #101715;
 }
 .bakery h2 {
@@ -781,6 +770,33 @@ mark {
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 32px;
+}
+.bakery svg {
+  color: var(--accent);
+}
+.bakery sup {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font:
+    600 11px/1 var(--sans),
+    sans-serif;
+  color: var(--tone);
+  vertical-align: middle;
+  top: 0;
+}
+.note sup {
+  margin: 0 3px;
+}
+.summary {
+  border-left: 1px solid var(--rule);
+}
+.summary sup {
+  background: var(--color);
+  margin-right: 3px;
 }
 .note small {
   margin-left: auto;
@@ -807,7 +823,7 @@ mark {
   border-top: 1px solid var(--rule);
 }
 .summary h3 {
-  color: var(--color);
+  color: var(--tone, var(--soft));
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -856,7 +872,7 @@ mark {
   padding: 24px;
   position: relative;
   border-radius: 16px 0 16px 16px;
-  background: color-mix(in srgb, var(--color) 10%, #1a201f);
+  background: color-mix(in srgb, var(--color) 28%, #fffefa);
   clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
   display: flex;
   flex-direction: column;
@@ -877,7 +893,7 @@ mark {
 .snippet small {
   font-weight: 500;
   font-size: 15px;
-  color: var(--color);
+  color: var(--tone, var(--soft));
 }
 .snippet blockquote {
   font:
@@ -922,6 +938,10 @@ mark {
   .bakery,
   .examples {
     grid-template-columns: 1fr;
+  }
+  .summary {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
   }
   .bakery > div {
     padding: 22px;

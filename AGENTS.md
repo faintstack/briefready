@@ -54,13 +54,13 @@ Later, only if asked: tap-to-answer question options, readiness meter, Hinglish.
 `data/tests.json` holds about 20 cases with expected answers that I review by hand: vague wording, contradictions, unclear deadlines, several deliverables, vague design wishes, missing details, client replies that change or contradict, prompt injection.
 `npm run eval` measures gap recall (target 80%), gap precision (80%), false confirmation rate (0%), source matching (95%). Report real numbers even if they miss.
 
-## Design direction - Design B
+## Design direction - Editorial workspace
 
-- Use the tagline "Build what they asked for, not what you guessed" with the second line in mint italics.
-- Charcoal background #0D1010, editor #1A201F, warm white #F6F5EE, mint accents and primary action #A2E6CF. Keep the fine flowing lines behind the editor subtle.
+- Use the tagline "Build what they asked for, not what you guessed" with the second line in forest green italics.
+- Use ivory #FAF7EF, white paper #FFFEFA, ink #183829 and forest green actions #24543B. Pair the headline with the demo invitation on desktop and stack them on phones.
 - Use Source Serif 4 for the tagline and client message, IBM Plex Sans for controls and the brief.
 - Keep the header links to Features, Demo and How it works. Give the large two-line tagline room to breathe, with one short explanation and one "Try the demo" link styled as a button.
-- Follow the hero with a labelled bakery preview built from the saved sample. Pair the marked-up message with its brief and stack them on phones.
+- Show the product through the saved sample. Match highlighted phrases to brief entries with numbered references and leave missing details unnumbered. Stack the two panes on phones.
 - Give three working features generous spacing and a small example from the app for each. Then show the existing interactive demo with compact, clearly separated Brief, Deliverables and Questions.
 - Show How it works in four steps — Paste, Check, Ask, Sign off. Close with a short invitation and a second "Try the demo" button. Both buttons scroll to the same editor.
 - Show Confirmed #BFE8B0, Unclear #FFE08A and Missing #FFC2C7 in three columns on desktop and stack them on phones. Always show the words. Highlight only sourced quotes.
