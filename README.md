@@ -1,47 +1,75 @@
 ﻿# BriefReady
 
-BriefReady helps freelancers check a website request before quoting. Paste a client message or choose **Try a sample** to explore the saved bakery brief without an API key.
+[Try the demo](https://briefready-gamma-ten.vercel.app/#demo) · [View the evaluation](https://briefready-gamma-ten.vercel.app/eval) · [Run locally](#run-locally)
 
-[Live demo](https://briefready-gamma-ten.vercel.app/) · Use made-up requests only. The deployed version may lag local changes.
+BriefReady turns a client message into an editable project brief. Freelancers can see what the client actually requested, what could change the price or deadline, and what to ask before quoting.
 
-![Earlier BriefReady review showing quotes and blockers](docs/workspace.png)
+**Demo: use made-up requests only.** Choose **Try a sample** to explore a saved brief without an API key.
+
+## Try a request
+
+> We need a three-page website. Make it modern and launch it quickly.
+
+| Status    | Client wording          | What to do                        |
+| --------- | ----------------------- | --------------------------------- |
+| Confirmed | “a three-page website”  | Keep the page count in scope.     |
+| Unclear   | “modern”                | Ask for design references.        |
+| Unclear   | “quickly”               | Ask for a specific launch date.   |
+| Missing   | No content owner stated | Ask who supplies copy and images. |
+
+This example illustrates the review. The exact extraction can vary.
+
+![Earlier version of the BriefReady workspace showing quotes and blockers](docs/workspace.png)
+
+## From request to sign-off
+
+1. **Brief** — Paste a message and select **Check this request**. Follow a highlight to its brief entry. Review the original wording alongside the AI interpretation. Edits stay labelled and require approval.
+2. **Deliverables** — Copy the checklist. Unresolved work stays **To be confirmed**. Removing the last answer restores the open decision. **Ready to quote** means no unresolved price or deadline blockers remain.
+3. **Questions** — Edit and copy up to five questions in Email or WhatsApp tone. Price blockers come first, followed by deadline blockers and decisions that can wait.
+4. **Reply check** — Paste the client's answer. Review additions, changes, conflicts and unanswered questions. Only approved changes enter the brief.
+5. **View client sign-off** — Review scope and acceptance criteria backed by client wording. Estimate edits stay separate. **Save as PDF** opens the browser print dialog.
 
 ## How it works
 
 ```text
-Client message -> Gemini extraction -> Zod validation -> quote and checklist checks
-                                                         |
-Client reply -> compare with brief -> review changes -> editable brief
+Client message → Gemini extraction → Zod validation → source and checklist checks
+                                                               ↓
+Client reply → compare with brief → approve selected changes → editable brief
 ```
 
-- **Confirmed** points and deliverables use the client's exact words. Interpretations and your edits have separate labels. Editing a confirmed point moves it to **Unclear** until you approve it.
-- **Source check** highlights the first whole-word match, allowing differences in case, spacing and curly quotes. Unsupported quotes get one retry. Vague, contradictory or negated statements stay unclear.
-- The checklist flags missing details. If analysis fails, unchecked items say **Not checked**. Local vague-word detection and checklist questions still work. Only the exact bakery sample can use the saved example during an outage.
-- Follow a highlight to its brief entry. Removing the last answer for a checklist category restores the unanswered decision. Change blocker tags to see what still affects price or timing.
-- Edit and copy up to five prioritised questions in Email or WhatsApp tone. Suggested questions use verified wording where available. Your edits stay in the current tab.
-- **Reply check** compares the reply with the current brief. Review new, changed, conflicting and unanswered points. Only selected changes apply after approval. The original brief stays in the tab.
-- **View client sign-off** opens `/signoff` in the same tab. Scope and acceptance criteria use verified client quotes. **Save as PDF** opens the browser print dialog.
+The server checks quotes against the first whole-word match, allowing differences in spacing, case and curly quotes. Unsupported quotes get one retry. Vague, contradictory or negated wording needs review. A matching quote can still be misinterpreted.
+
+If Gemini is unavailable, local vague-word detection and checklist questions still work. Unverified categories show **Not checked**. Only the exact sample can fall back to its saved brief.
 
 ## Run locally
 
-Use Node.js 26 and npm. Run `npm ci`, then `npm run dev`. Open [BriefReady locally](http://localhost:3000).
+Use Node.js 26 and npm. From the repository root, run
 
-For live analysis and replies, copy `.env.example` to `.env.local` and set `GEMINI_API_KEY` and `GEMINI_MODEL` to your Google API key and an available Gemini model ID. Restart the dev server. Keep the key server-side and out of Git.
+```sh
+npm ci
+npm run dev
+```
 
-## Limits and checks
+Open [localhost:3000](http://localhost:3000). For live checks, copy `.env.example` to `.env.local`, set `GEMINI_API_KEY` and `GEMINI_MODEL` to your server-side key and available model ID, then restart the server. Keep secrets out of Git. On Vercel, set both variables in project settings.
 
-Demo: use made-up requests only. Live analysis sends the request to Gemini. Reply checks send the reply and prior brief details. Drafts use sessionStorage in the current tab. There is no database.
+**Privacy and limits** — Drafts use session storage in the current tab. There is no database. Live checks send the request or the reply and prior brief details to Gemini. Each message is limited to 4,000 characters. Both routes share a best-effort limit of five requests per minute per IP per server instance.
 
-Each message or reply is limited to 4,000 characters. Both routes share a best-effort in-memory limit of five requests per minute per IP within a server instance. Quote matching verifies wording. The model can still misread intent, and the sentence-level negation rule can flag an entire sentence for review.
+## Verification
 
-Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`. Local tests do not call Gemini.
+Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`. The 66 local tests run without Gemini.
 
-## Live evaluation
+**Partial live evaluation** — On 1 January 2027 UTC, six cases passed before Gemini's daily quota interrupted case 7. The remaining 13 cases were unrun. No reply cases were scored. These figures cover only the six completed cases.
 
-Open [the local scorecard](http://localhost:3000/eval) for the saved run in `data/results.json`. The page makes no API calls. The initial run passed 6 of 20 cases before a daily quota stop. Case 7 was unavailable and 13 cases were unrun. No reply cases were scored.
+| Metric                  | Observed     | Target |
+| ----------------------- | ------------ | ------ |
+| Gap recall              | 35/35 (100%) | ≥80%   |
+| Gap precision           | 35/35 (100%) | ≥80%   |
+| False confirmation rate | 0/2 (0%)     | 0%     |
+| Source matching         | 10/10 (100%) | ≥95%   |
 
-`npm run eval` starts a new live run using the configured model and reviewed cases in `data/tests.json`. Allow for 25 initial calls plus any quote repairs. The runner spaces calls by at least 12.5 seconds. A quota stop writes a partial scorecard and exits with a nonzero code. After quota resets, use `npm run eval -- --resume` on the same machine with unchanged cases and model. This reuses the ignored checkpoint in `out/run.json`.
+[The local scorecard](http://localhost:3000/eval) reads [saved results](data/results.json) without calling Gemini. Only two confirmations were evaluated, so the observed rate is preliminary.
 
-Only complete cases count. Gap recall and precision use the initial checklist. A point must match category, status and the full reviewed phrase within its source quote. Reply checks also compare proposal kinds and unanswered categories. False confirmations are unsupported confirmations divided by all confirmations. Source matching counts verified quotes after repairs across extracted points and reply proposals, excluding missing placeholders.
+- `npm run eval` starts a live run of the [20 reviewed cases](data/tests.json). Budget for 25 calls plus quote repairs, spaced at least 12.5 seconds apart.
+- A quota stop saves partial results and exits with a nonzero code. After reset, `npm run eval -- --resume` uses the same machine's ignored `out/run.json` checkpoint. Keep the model and cases unchanged.
 
 AI tools helped build BriefReady.
